@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سوق المعلاوية للمستعمل</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+/* layout: green header band, views, fixed bottom bar */
+:root{--bg:#f3f6f4;--card:#fff;--fg:#13251d;--mute:#56695f;--line:#d5e0da;--accent:#0f6b4a;--on:#fff;--band:#0f6b4a;--tag:#f2c14e;--ink:#2b2005;--soft:#e2eee8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#18231d;--fg:#e8f0ec;--mute:#9db0a6;--line:#2b3b33;--accent:#4cc495;--on:#06261a;--band:#12382a;--soft:#213229;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1713;--card:#18231d;--fg:#e8f0ec;--mute:#9db0a6;--line:#2b3b33;--accent:#4cc495;--on:#06261a;--band:#12382a;--soft:#213229;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.7 Cairo,Tahoma,sans-serif;direction:rtl}
+.wrap{max-width:900px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--band);color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px}
+h1{font-size:1.55rem;font-weight:800;margin:0;line-height:1.5}
+header p{margin:0 0 10px;opacity:.9}
+main{padding-block:14px 96px}
+h2{font-size:1.15rem;margin:4px 0 10px}
+.note{color:var(--mute);margin:0 0 10px;font-size:.85rem}
+button,input,select,textarea,.btn{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 12px}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.on,.main{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:3px solid var(--tag)}
+input,select,textarea{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chips button{white-space:nowrap;border-radius:99px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.bar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.pic{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft);display:grid;place-items:center;color:var(--accent)}
+.pic svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.body{padding:10px;display:grid;gap:2px;justify-items:start}
+.ad h3{margin:4px 0 0;font-size:1rem;line-height:1.6}
+.price{background:var(--tag);color:var(--ink);font-weight:800;padding:0 10px;border-radius:6px;font-variant-numeric:tabular-nums}
+.open{border:0;padding:0;text-align:start;border-radius:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:100%}
+.sold{opacity:.55}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;max-width:520px;min-width:0;overflow-wrap:anywhere;margin-bottom:12px}
+.box .pic{border-radius:10px;margin-bottom:10px}
+form{display:grid;gap:10px;max-width:520px}
+label{font-weight:600;display:grid;gap:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:.8rem}
+.stats b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+footer{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+footer nav{display:flex;gap:8px;max-width:520px;margin:auto}
+footer button{flex:1}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>سوق المعلاوية للمستعمل</h1>
+<p>بيع واشتري من أهل بلدك في المعلا</p>
+<input id="q" type="search" placeholder="بتدور على إيه؟" aria-label="بحث">
+</div></header>
+<main class="wrap">
+<p class="note" id="msg" role="status"></p>
+<section id="home">
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="note" id="count" style="margin:0"></span>
+<select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="low">الأرخص</option><option value="high">الأغلى</option></select></div>
+<div class="grid" id="list"></div>
+</section>
+<section id="detail" hidden></section>
+<section id="add" hidden>
+<h2>أضف إعلانك</h2>
+<form id="f">
+<label>اسم الحاجة<input id="t" required maxlength="60"></label>
+<label>القسم<select id="c"></select></label>
+<label>السعر بالجنيه<input id="p" type="number" min="1" required></label>
+<label>الوصف والحالة<textarea id="d" rows="3" maxlength="300"></textarea></label>
+<label>رقم واتساب<input id="m" inputmode="numeric" pattern="01[0125][0-9]{8}" placeholder="01xxxxxxxxx" required></label>
+<label>صورة (اختياري)<input id="img" type="file" accept="image/*"></label>
+<p class="note">ممنوع: السلاح، الأدوية، الحيوانات المحمية، وأي حاجة مجهولة المصدر.</p>
+<button class="main">التالي: الدفع</button>
+</form>
+</section>
+<section id="pay" hidden>
+<h2>رسوم الإعلان</h2>
+<form id="pf">
+<div class="box"><span class="price">20 جنيه</span><p>الرقم ده بيستقبل <b>فودافون كاش</b> و<b>إنستاباي</b>. في فودافون كاش حوّل على الرقم، وفي إنستاباي اختار التحويل برقم الموبايل.<br>رقم الاستلام: <b dir="ltr" style="user-select:all;font-size:1.2rem">01062263253</b> <button type="button" id="copy">انسخ الرقم</button></p><p class="note" style="margin:0">الإعلان بينزل بعد ما الإدارة تتأكد من وصول الفلوس، ويفضل 30 يوم.</p></div>
+<label>الرقم اللي حوّلت منه<input id="from" inputmode="numeric" pattern="01[0125][0-9]{8}" placeholder="01xxxxxxxxx" required></label>
+<button class="main">ابعت الإعلان للمراجعة</button>
+</form>
+</section>
+<section id="sent" hidden><div class="box"><h2>إعلانك وصل للمراجعة</h2><p>هيظهر للناس بعد موافقة الإدارة.</p><button class="main" data-v="home">رجوع للإعلانات</button></div></section>
+<section id="admin" hidden>
+<h2>لوحة الإدارة</h2>
+<form id="login"><label>الإيميل<input id="em" type="email" required></label><label>كلمة السر<input id="pw" type="password" required></label><button class="main">دخول</button></form>
+<div id="panel" hidden><div class="row"><button id="reload">تحديث</button><button id="logout">خروج</button></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="adm"></div></div>
+</section>
+</main>
+<footer><nav>
+<button data-v="home">الإعلانات</button>
+<button data-v="add">+ أضف إعلان</button>
+<button data-v="admin">الإدارة</button>
+</nav></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL="https://iopkrxxezrdcsdllbnam.supabase.co";
+const SUPABASE_KEY="sb_publishable_Guzn-hXJHPUbeNVystvfhg_0fTWWLtA";
+const cats=["موبايلات","أجهزة منزلية","أثاث","زراعة ومواشي","موتوسيكلات وعجل","أخرى"];
+const icons=['<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M7 6h3"/>',
+'<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 11h4v3h12v-3h4v7H2zM5 18v2M19 18v2"/>',
+'<path d="M12 22V10M12 10C12 5 8 3 4 3c0 5 3 7 8 7M12 14c0-4 4-6 8-6 0 4-3 6-8 6"/>',
+'<circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="M5 17l5-8h6l3 8M10 9l3 8M14 5h3"/>',
+'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>'];
+const $=id=>document.getElementById(id);
+const say=t=>$("msg").textContent=t;
+let db=null,ads=[],mine=[],cat="الكل",pic="";let draft=null;
+try{if(SUPABASE_URL.startsWith("https://"))db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){}
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function picture(a){
+if(a.img){const i=el("img",null,"pic");i.src=a.img;i.alt=a.t;return i}
+const d=el("div",null,"pic");d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[Math.max(0,cats.indexOf(a.c))]+'</svg>';return d}
+function info(a){const b=el("div",null,"body");b.append(el("span",a.p+" جنيه","price"),el("h3",a.t+(a.sold?" - اتباع":"")),el("span",a.c,"note"));return b}
+function detail(a){
+const x=el("div",null,"box"),back=el("button","رجوع للإعلانات");back.onclick=()=>view("home");
+x.append(picture(a),info(a),el("p",a.d));
+if(a.m){const l=el("a","كلّم البائع واتساب","btn main");l.href="https://wa.me/2"+a.m;l.target="_blank";l.rel="noopener";x.append(l,el("p","رقم البائع: "+a.m,"note"))}
+else x.append(el("p","إعلان مثال من غير رقم.","note"));
+x.append(el("p","عاين الحاجة بنفسك قبل ما تدفع. السوق وسيط إعلان بس.","note"));
+$("detail").replaceChildren(back,x);view("detail")}
+const COLS="id,title,category,price,details,seller_phone,image,status,published_at";
+const shape=r=>({id:r.id,t:r.title,c:r.category,p:r.price,d:r.details,m:r.seller_phone,img:r.image,sold:r.status==="sold",ok:r.status!=="pending",from:r.paid_from,at:r.published_at});
+async function load(){
+if(!db){say("الموقع لسه ما اتربطش بقاعدة البيانات. ما تحولش فلوس.");return render()}
+const since=new Date(Date.now()-30*864e5).toISOString();
+const {data,error}=await db.from("ads").select(COLS).in("status",["published","sold"]).gt("published_at",since).order("published_at",{ascending:false}).limit(100);
+if(error){say("مش قادرين نحمّل الإعلانات. اتأكد من النت وحدّث الصفحة.");return}
+say("");ads=data.map(shape);render()}
+async function loadAdmin(){
+const {data:{session}}=db?await db.auth.getSession():{data:{session:null}};
+$("login").hidden=!!session;$("panel").hidden=!session;if(!session)return;
+const {data,error}=await db.from("ads").select("*").order("created_at",{ascending:false});
+if(error){say("حصل خطأ في لوحة الإدارة.");return}
+mine=data.map(shape);renderAdmin()}
+async function change(q){const {data,error}=await q.select("id");say(error||!data.length?"التعديل ما تمش. اتأكد إن حسابك متسجل كمدير.":"");await loadAdmin();await load()}
+function act(x,label,fn){const b=el("button",label);b.onclick=()=>{b.disabled=true;change(fn())};x.append(b)}
+function render(){
+$("chips").replaceChildren(...["الكل",...cats].map(c=>{const b=el("button",c,c===cat?"on":"");b.onclick=()=>{cat=c;render()};return b}));
+const q=$("q").value.trim(),s=$("sort").value;
+const shown=ads.filter(a=>(cat==="الكل"||a.c===cat)&&(a.t+" "+a.d).includes(q)).sort((a,b)=>(a.sold?1:0)-(b.sold?1:0)||(s==="low"?a.p-b.p:s==="high"?b.p-a.p:b.at.localeCompare(a.at)));
+$("count").textContent="عدد الإعلانات: "+shown.length;
+$("list").replaceChildren(...shown.map(a=>{const x=el("article",null,"ad"+(a.sold?" sold":"")),b=el("button",null,"open");b.append(picture(a),info(a));b.onclick=()=>detail(a);x.append(b);return x}));
+if(!shown.length)$("list").append(el("p","مفيش إعلانات هنا لسه."))}
+function renderAdmin(){
+const wait=mine.filter(a=>!a.ok).length;
+$("stats").replaceChildren(...[[wait,"مستني المراجعة"],[mine.length-wait,"منشور"],[(mine.length-wait)*20,"جنيه رسوم"]].map(([n,l])=>{const d=el("div");d.append(el("b",String(n)),el("span",l));return d}));
+$("adm").replaceChildren(...[...mine].sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)).map(a=>{const x=el("article",null,"ad"),b=info(a);
+b.append(el("span",a.d),el("span","البائع: "+a.m,"note"),el("span","حوّل من: "+a.from,"note"),el("span",a.ok?"منشور":"مستني المراجعة","note"));
+if(!a.ok)act(b,"وصلت الفلوس، انشر",()=>db.from("ads").update({status:"published",published_at:new Date().toISOString()}).eq("id",a.id));
+if(a.ok&&!a.sold)act(b,"علّم إنه اتباع",()=>db.from("ads").update({status:"sold"}).eq("id",a.id));
+const del=el("button","حذف");del.onclick=()=>{if(del.dataset.sure){del.disabled=true;change(db.from("ads").delete().eq("id",a.id))}else{del.dataset.sure=1;del.textContent="اضغط تاني للحذف"}};b.append(del);
+x.append(picture(a),b);return x}))}
+function view(v){["home","detail","add","pay","sent","admin"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin()}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
+$("c").append(...cats.map(c=>el("option",c)));
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText("01062263253");$("copy").textContent="اتنسخ"}catch(e){$("copy").textContent="علّم على الرقم وانسخه"}};
+$("q").oninput=()=>{render();view("home")};
+$("sort").onchange=render;
+$("img").onchange=e=>{pic="";const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const k=Math.min(1,600/i.width),cv=document.createElement("canvas");cv.width=i.width*k;cv.height=i.height*k;cv.getContext("2d").drawImage(i,0,0,cv.width,cv.height);pic=cv.toDataURL("image/jpeg",.6);URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
+$("f").onsubmit=e=>{e.preventDefault();if(!db){say("الموقع لسه ما اتربطش، ما تحولش فلوس.");return view("home")}
+draft={title:$("t").value.trim(),category:$("c").value,price:+$("p").value,details:$("d").value.trim(),seller_phone:$("m").value};view("pay")};
+$("pf").onsubmit=async e=>{e.preventDefault();if(!draft)return view("add");const b=e.submitter;b.disabled=true;
+const {error}=await db.from("ads").insert({...draft,image:pic||null,paid_from:$("from").value});b.disabled=false;
+if(error){say("الإعلان ما اتبعتش. حاول تاني، وما تحولش مرة تانية.");window.scrollTo(0,0);return}
+draft=null;pic="";say("");$("f").reset();$("pf").reset();view("sent")};
+$("login").onsubmit=async e=>{e.preventDefault();if(!db)return;const {error}=await db.auth.signInWithPassword({email:$("em").value,password:$("pw").value});say(error?"الإيميل أو كلمة السر غلط.":"");$("pw").value="";loadAdmin()};
+$("logout").onclick=async()=>{await db.auth.signOut();mine=[];$("adm").replaceChildren();loadAdmin()};
+$("reload").onclick=loadAdmin;
+view("home");load();
+</script>
+</body>
+</html>
