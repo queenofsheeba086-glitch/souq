@@ -76,6 +76,17 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <div class="grid" id="list"></div>
 </section>
 <section id="detail" hidden></section>
+<section id="terms" hidden><div class="box"><h2>شروط السوق</h2>
+<ul>
+<li>رسوم الإعلان 20 جنيه، ومدة ظهوره 30 يوم.</li>
+<li>الإعلان بينزل بعد مراجعة الإدارة والتأكد من وصول الرسوم.</li>
+<li>الإدارة من حقها ترفض أو تحذف أي إعلان مخالف. لو اترفض قبل النشر، الرسوم بترجع لصاحبها.</li>
+<li>ممنوع: السلاح، الأدوية، الحيوانات المحمية، المسروقات، وأي حاجة مجهولة المصدر.</li>
+<li>الوصف والصور لازم يكونوا للحاجة نفسها وبأمانة.</li>
+<li>رقم البائع بيظهر للناس في الإعلان.</li>
+<li>السوق وسيط إعلان فقط. عاين قبل ما تدفع، والبيع مسؤولية البائع والمشتري.</li>
+<li>الإدارة عمرها ما هتطلب منك كود أو كلمة سر.</li>
+</ul></div><button data-v="home">رجوع للإعلانات</button></section>
 <section id="add" hidden>
 <h2>أضف إعلانك</h2>
 <form id="f">
@@ -105,6 +116,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <div class="stats" id="stats"></div>
 <div class="grid" id="adm"></div></div>
 </section>
+<p style="text-align:center;margin-top:20px"><button data-v="terms">شروط السوق</button></p>
 </main>
 <footer><nav>
 <button data-v="home">الإعلانات</button>
@@ -124,7 +136,7 @@ const icons=['<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2
 '<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>'];
 const $=id=>document.getElementById(id);
 const say=t=>$("msg").textContent=t;
-let db=null,ads=[],mine=[],cat="الكل",pic="";let draft=null;
+let opened=false,db=null,ads=[],mine=[],cat="الكل",pic="";let draft=null;
 try{if(SUPABASE_URL.startsWith("https://"))db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){}
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function picture(a){
@@ -137,6 +149,8 @@ x.append(picture(a),info(a),el("p",a.d));
 if(a.m){const l=el("a","كلّم البائع واتساب","btn main");l.href="https://wa.me/2"+a.m;l.target="_blank";l.rel="noopener";x.append(l,el("p","رقم البائع: "+a.m,"note"))}
 else x.append(el("p","إعلان مثال من غير رقم.","note"));
 x.append(el("p","عاين الحاجة بنفسك قبل ما تدفع. السوق وسيط إعلان بس.","note"));
+const url=location.origin+location.pathname+"#ad-"+a.id,sh=el("a","مشاركة الإعلان على واتساب","btn");
+sh.href="https://wa.me/?text="+encodeURIComponent(a.t+" - "+a.p+" جنيه\nعلى سوق المعلاوية:\n"+url);sh.target="_blank";sh.rel="noopener";x.append(el("p"),sh);
 $("detail").replaceChildren(back,x);view("detail")}
 const COLS="id,title,category,price,details,seller_phone,image,status,published_at";
 const shape=r=>({id:r.id,t:r.title,c:r.category,p:r.price,d:r.details,m:r.seller_phone,img:r.image,sold:r.status==="sold",ok:r.status!=="pending",from:r.paid_from,at:r.published_at});
@@ -145,7 +159,8 @@ if(!db){say("الموقع لسه ما اتربطش بقاعدة البيانات
 const since=new Date(Date.now()-30*864e5).toISOString();
 const {data,error}=await db.from("ads").select(COLS).in("status",["published","sold"]).gt("published_at",since).order("published_at",{ascending:false}).limit(100);
 if(error){say("مش قادرين نحمّل الإعلانات. اتأكد من النت وحدّث الصفحة.");return}
-say("");ads=data.map(shape);render()}
+say("");ads=data.map(shape);render();
+const h=location.hash.match(/^#ad-(\d+)$/);if(h&&!opened){opened=true;const a=ads.find(x=>String(x.id)===h[1]);if(a)detail(a);else say("الإعلان ده مش متاح دلوقتي.")}}
 async function loadAdmin(){
 const {data:{session}}=db?await db.auth.getSession():{data:{session:null}};
 $("login").hidden=!!session;$("panel").hidden=!session;if(!session)return;
@@ -170,7 +185,7 @@ if(!a.ok)act(b,"وصلت الفلوس، انشر",()=>db.from("ads").update({sta
 if(a.ok&&!a.sold)act(b,"علّم إنه اتباع",()=>db.from("ads").update({status:"sold"}).eq("id",a.id));
 const del=el("button","حذف");del.onclick=()=>{if(del.dataset.sure){del.disabled=true;change(db.from("ads").delete().eq("id",a.id))}else{del.dataset.sure=1;del.textContent="اضغط تاني للحذف"}};b.append(del);
 x.append(picture(a),b);return x}))}
-function view(v){["home","detail","add","pay","sent","admin"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin()}
+function view(v){["home","detail","add","pay","sent","admin","terms"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin()}
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
 $("c").append(...cats.map(c=>el("option",c)));
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText("01062263253");$("copy").textContent="اتنسخ"}catch(e){$("copy").textContent="علّم على الرقم وانسخه"}};
