@@ -79,6 +79,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <section id="terms" hidden><div class="box"><h2>شروط السوق</h2>
 <ul>
 <li>رسوم الإعلان 20 جنيه، ومدة ظهوره 30 يوم.</li>
+<li>لو الحاجة ما اتباعتش، كلّم الإدارة تجدد الإعلان شهر مجاناً.</li>
 <li>الإعلان بينزل بعد مراجعة الإدارة والتأكد من وصول الرسوم.</li>
 <li>الإدارة من حقها ترفض أو تحذف أي إعلان مخالف. لو اترفض قبل النشر، الرسوم بترجع لصاحبها.</li>
 <li>ممنوع: السلاح، الأدوية، الحيوانات المحمية، المسروقات، وأي حاجة مجهولة المصدر.</li>
@@ -182,6 +183,9 @@ $("stats").replaceChildren(...[[wait,"مستني المراجعة"],[mine.length
 $("adm").replaceChildren(...[...mine].sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)).map(a=>{const x=el("article",null,"ad"),b=info(a);
 b.append(el("span",a.d),el("span","البائع: "+a.m,"note"),el("span","حوّل من: "+a.from,"note"),el("span",a.ok?"منشور":"مستني المراجعة","note"));
 if(!a.ok)act(b,"وصلت الفلوس، انشر",()=>db.from("ads").update({status:"published",published_at:new Date().toISOString()}).eq("id",a.id));
+if(a.ok&&!a.sold){const left=Math.ceil((new Date(a.at).getTime()+30*864e5-Date.now())/864e5);
+b.append(el("span",left>0?"باقي "+left+" يوم":"انتهت مدته ومش ظاهر للناس","note"));
+act(b,"جدّد شهر مجاناً",()=>db.from("ads").update({published_at:new Date().toISOString()}).eq("id",a.id))}
 if(a.ok&&!a.sold)act(b,"علّم إنه اتباع",()=>db.from("ads").update({status:"sold"}).eq("id",a.id));
 const del=el("button","حذف");del.onclick=()=>{if(del.dataset.sure){del.disabled=true;change(db.from("ads").delete().eq("id",a.id))}else{del.dataset.sure=1;del.textContent="اضغط تاني للحذف"}};b.append(del);
 x.append(picture(a),b);return x}))}
