@@ -114,7 +114,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <h2>لوحة الإدارة</h2>
 <form id="login"><label>الإيميل<input id="em" type="email" required></label><label>كلمة السر<input id="pw" type="password" required></label><button class="main">دخول</button></form>
 <div id="panel" hidden><div class="row"><button id="reload">تحديث</button><button id="logout">خروج</button></div>
-<div class="stats" id="stats"></div>
+<div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
 <div class="grid" id="adm"></div></div>
 </section>
 <p style="text-align:center;margin-top:20px"><button data-v="terms">شروط السوق</button></p>
@@ -167,7 +167,7 @@ const {data:{session}}=db?await db.auth.getSession():{data:{session:null}};
 $("login").hidden=!!session;$("panel").hidden=!session;if(!session)return;
 const {data,error}=await db.from("ads").select("*").order("created_at",{ascending:false});
 if(error){say("حصل خطأ في لوحة الإدارة.");return}
-mine=data.map(shape);renderAdmin()}
+mine=data.map(shape);renderAdmin();try{localStorage.setItem("souq-admin","1")}catch(e){}showVisits()}
 async function change(q){const {data,error}=await q.select("id");say(error||!data.length?"التعديل ما تمش. اتأكد إن حسابك متسجل كمدير.":"");await loadAdmin();await load()}
 function act(x,label,fn){const b=el("button",label);b.onclick=()=>{b.disabled=true;change(fn())};x.append(b)}
 function render(){
@@ -206,7 +206,10 @@ draft=null;pic="";say("");$("f").reset();$("pf").reset();view("sent")};
 $("login").onsubmit=async e=>{e.preventDefault();if(!db)return;const {error}=await db.auth.signInWithPassword({email:$("em").value,password:$("pw").value});say(error?"الإيميل أو كلمة السر غلط.":"");$("pw").value="";loadAdmin()};
 $("logout").onclick=async()=>{await db.auth.signOut();mine=[];$("adm").replaceChildren();loadAdmin()};
 $("reload").onclick=loadAdmin;
-view("home");load();
+async function countVisit(){if(!db)return;try{if(localStorage.getItem("souq-admin"))return;let v=localStorage.getItem("souq-visitor");if(!v){v=crypto.randomUUID();localStorage.setItem("souq-visitor",v)}await db.from("visits").insert({visitor:v})}catch(e){}}
+async function showVisits(){const {data,error}=await db.rpc("visit_stats");$("visits").hidden=!!error||!data;if(error||!data)return;const r=data[0];
+$("visits").replaceChildren(...[[r.today,"زائر النهارده"],[r.week,"آخر 7 أيام"],[r.total,"من البداية"]].map(([n,l])=>{const d=el("div");d.append(el("b",String(n)),el("span",l));return d}))}
+view("home");load();countVisit();
 </script>
 </body>
 </html>
