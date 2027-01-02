@@ -307,7 +307,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
 let ip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("install").hidden=false});
 $("install").onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$("install").hidden=true};
 const LC="id,kind,name,info,phone,image,until";
-function lcard(x){const a=el("article",null,"ad"),b=el("div",null,"body");if(x.image){const i=el("img",null,"pic");i.src=x.image;i.alt=x.name;i.style.cssText=x.kind==="banner"?"width:100%;height:auto;max-height:220px":"";a.append(i)}
+function lcard(x){const a=el("article",null,"ad"),b=el("div",null,"body");if(x.image){const i=el("img",null,"pic");i.src=x.image;i.alt=x.name;i.style.cssText=x.kind==="banner"?"width:100%;height:auto;aspect-ratio:2/1;max-width:520px;margin:auto;display:block":"";a.append(i)}
 b.append(el("h3",x.name),el("span",x.info,"note"));const c=el("a","اتصل","btn");c.href="tel:"+x.phone;const w=el("a","واتساب","btn main");w.href="https://wa.me/2"+x.phone;w.target="_blank";w.rel="noopener";
 const r=el("div",null,"row");r.style.margin="0";r.append(c,w);b.append(el("bdi",x.phone),r);a.append(b);if(x.kind==="worker"&&x.image){a.style.cssText="display:flex;gap:10px;align-items:center"}return a}
 async function showListings(){if(!pub)return;const {data,error}=await pub.from("listings").select(LC).gt("until",new Date().toISOString()).order("id",{ascending:false});if(error||!data)return;
