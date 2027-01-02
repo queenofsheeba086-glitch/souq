@@ -59,6 +59,11 @@ footer{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1.5px s
 footer nav{display:flex;gap:8px;max-width:520px;margin:auto;align-items:center}
 footer button{flex:1;border-color:transparent}
 footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color:#fff;font-weight:800;border-radius:99px;padding-block:12px}
+.wc{display:flex;min-height:130px;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#fffdf2,#fff2a8);color:#1a1a1a;border:1.5px solid #e8c95a}
+.wp{flex:0 0 34%;display:grid;place-content:center;text-align:center;background:linear-gradient(135deg,#b85a00,#f7941d);color:#fff;border-radius:0 0 0 60px;border-end-end-radius:0;line-height:1.3}
+.wp b{font:400 2.8rem/1.1 Lalezar,Cairo,sans-serif}.wp span{font-weight:800;font-size:1.2rem}
+.wi{flex:1;min-width:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:8px;font-size:.82rem;line-height:1.6}
+.wi b{font-size:1.5rem}.wi a{color:#0b5d3b;font-weight:800}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f3a8a">
@@ -74,6 +79,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <p class="note" id="msg" role="status"></p>
 <button id="install" class="main" hidden style="width:100%;margin-bottom:10px">نزّل تطبيق السوق على موبايلك</button>
 <section id="home">
+<button data-v="cards" style="width:100%;margin-bottom:10px;background:#f7941d;border-color:#f7941d;color:#231400;font-weight:800">أسعار كروت شبكة الواي فاي</button>
 <div class="chips" id="chips"></div>
 <div class="bar"><span class="note" id="count" style="margin:0"></span>
 <select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="low">الأرخص</option><option value="high">الأغلى</option></select></div>
@@ -87,6 +93,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <p id="ar" role="status" style="color:var(--red);font-weight:600;margin:0"></p><button type="button" id="forgot">نسيت كلمة السر؟</button></form>
 <form id="rf" class="box" hidden><b>استعادة كلمة السر</b><label>رقم حسابك<input id="rp" inputmode="numeric" pattern="01[0125][0-9]{8}" required></label><a id="rl" class="btn" target="_blank" rel="noopener" href="https://wa.me/201062263253">1. اطلب الكود على واتساب</a><label>2. الكود اللي وصلك<input id="rc" inputmode="numeric" maxlength="6" required></label><label>كلمة السر الجديدة<input id="rw" type="password" minlength="6" required></label><button class="main">غيّر كلمة السر</button><p id="rr" class="note" role="status"></p></form>
 <div id="me" hidden><div class="row"><span id="who"></span><button id="out">خروج</button></div><div class="box" id="mbox"></div><div class="box" id="vbox"></div><div class="grid" id="my"></div></div></section>
+<section id="cards" hidden><h2>أسعار كروت الشبكة</h2><div class="grid"><article class="wc"><div class="wp"><b>10</b><span>جنيهات</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>1 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span><a href="https://wa.me/201151560150?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%A7%D8%B1%D8%AA%201%20%D8%AC%D9%8A%D8%AC%D8%A7" target="_blank" rel="noopener">اطلبه على واتساب</a></div></article><article class="wc"><div class="wp"><b>25</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>3 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span><a href="https://wa.me/201151560150?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%A7%D8%B1%D8%AA%203%20%D8%AC%D9%8A%D8%AC%D8%A7" target="_blank" rel="noopener">اطلبه على واتساب</a></div></article><article class="wc"><div class="wp"><b>40</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>5 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span><a href="https://wa.me/201151560150?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%A7%D8%B1%D8%AA%205%20%D8%AC%D9%8A%D8%AC%D8%A7" target="_blank" rel="noopener">اطلبه على واتساب</a></div></article><article class="wc"><div class="wp"><b>70</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>10 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span><a href="https://wa.me/201151560150?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%A7%D8%B1%D8%AA%2010%20%D8%AC%D9%8A%D8%AC%D8%A7" target="_blank" rel="noopener">اطلبه على واتساب</a></div></article><article class="wc"><div class="wp"><b>150</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>25 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span><a href="https://wa.me/201151560150?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%A7%D8%B1%D8%AA%2025%20%D8%AC%D9%8A%D8%AC%D8%A7" target="_blank" rel="noopener">اطلبه على واتساب</a></div></article></div><p style="font-weight:800">للتواصل: <bdi dir="ltr" style="user-select:all">01151560150</bdi></p><button data-v="home">رجوع للإعلانات</button></section>
 <section id="terms" hidden><div class="box"><h2>شروط السوق</h2>
 <ul>
 <li>رسوم الإعلان 20 جنيه، وللتاجر المعتمد 5 جنيه. مدة الظهور 30 يوم.</li>
@@ -207,7 +214,7 @@ act(b,"جدّد شهر مجاناً",()=>db.from("ads").update({published_at:new
 if(a.ok&&!a.sold)act(b,"علّم إنه اتباع",()=>db.from("ads").update({status:"sold"}).eq("id",a.id));
 const del=el("button","حذف");del.onclick=()=>{if(del.dataset.sure){del.disabled=true;change(db.from("ads").delete().eq("id",a.id))}else{del.dataset.sure=1;del.textContent="اضغط تاني للحذف"}};b.append(del);
 x.append(picture(a),b);return x}))}
-function view(v){["home","detail","add","pay","sent","admin","terms","account"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin();if(v==="account")loadAccount()}
+function view(v){["home","detail","add","pay","sent","admin","terms","account","cards"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin();if(v==="account")loadAccount()}
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
 $("c").append(...cats.map(c=>el("option",c)));
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText("01062263253");$("copy").textContent="اتنسخ"}catch(e){$("copy").textContent="علّم على الرقم وانسخه"}};
