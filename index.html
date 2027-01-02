@@ -81,7 +81,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <label>كلمة السر (6 حروف أو أرقام على الأقل)<input id="aw" type="password" minlength="6" required></label>
 <button class="main" value="in">دخول</button><button value="up">اعمل حساب جديد</button>
 <p class="note">لو نسيت كلمة السر كلّم الإدارة.</p></form>
-<div id="me" hidden><div class="row"><span id="who"></span><button id="out">خروج</button></div><div class="grid" id="my"></div></div></section>
+<div id="me" hidden><div class="row"><span id="who"></span><button id="out">خروج</button></div><div class="box" id="vbox"></div><div class="grid" id="my"></div></div></section>
 <section id="terms" hidden><div class="box"><h2>شروط السوق</h2>
 <ul>
 <li>رسوم الإعلان 20 جنيه، ومدة ظهوره 30 يوم.</li>
@@ -120,7 +120,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <h2>لوحة الإدارة</h2>
 <form id="login"><label>الإيميل<input id="em" type="email" required></label><label>كلمة السر<input id="pw" type="password" required></label><button class="main">دخول</button></form>
 <div id="panel" hidden><div class="row"><button id="reload">تحديث</button><button id="logout">خروج</button></div>
-<div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
+<form id="vf" class="box"><b>تأكيد رقم بائع</b><p class="note">أكد بس لو الرسالة جاتلك على واتساب من نفس الرقم.</p><label>رقم البائع<input id="vp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><label>الكود اللي في رسالته<input id="vc" required maxlength="6"></label><button class="main">أكد الرقم</button><p id="vr" class="note" role="status"></p></form><div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
 <div class="grid" id="adm"></div></div>
 </section>
 <p style="text-align:center;margin-top:20px"><button data-v="terms">شروط السوق</button></p>
@@ -150,7 +150,7 @@ function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textCont
 function picture(a){
 if(a.img){const i=el("img",null,"pic");i.src=a.img;i.alt=a.t;return i}
 const d=el("div",null,"pic");d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[Math.max(0,cats.indexOf(a.c))]+'</svg>';return d}
-function info(a){const b=el("div",null,"body");b.append(el("span",a.p+" جنيه","price"),el("h3",a.t+(a.sold?" - اتباع":"")),el("span",a.c,"note"));return b}
+function info(a){const b=el("div",null,"body");b.append(el("span",a.p+" جنيه","price"),el("h3",a.t+(a.sold?" - اتباع":"")),el("span",a.c,"note"));if(a.v)b.append(el("span","رقم البائع مؤكد ✓","note"));return b}
 function detail(a){
 const x=el("div",null,"box"),back=el("button","رجوع للإعلانات");back.onclick=()=>view("home");
 x.append(picture(a),info(a),el("p",a.d));
@@ -161,11 +161,12 @@ const url=location.origin+location.pathname+"#ad-"+a.id,sh=el("a","مشاركة 
 sh.href="https://wa.me/?text="+encodeURIComponent(a.t+" - "+a.p+" جنيه\nعلى سوق المعلاوية:\n"+url);sh.target="_blank";sh.rel="noopener";x.append(el("p"),sh);
 $("detail").replaceChildren(back,x);view("detail")}
 const COLS="id,title,category,price,details,seller_phone,image,status,published_at";
-const shape=r=>({id:r.id,t:r.title,c:r.category,p:r.price,d:r.details,m:r.seller_phone,img:r.image,sold:r.status==="sold",ok:r.status!=="pending",from:r.paid_from,at:r.published_at});
+const shape=r=>({id:r.id,t:r.title,c:r.category,p:r.price,d:r.details,m:r.seller_phone,img:r.image,sold:r.status==="sold",ok:r.status!=="pending",from:r.paid_from,at:r.published_at,v:!!r.verified});
 async function load(){
 if(!db){say("الموقع لسه ما اتربطش بقاعدة البيانات. ما تحولش فلوس.");return render()}
 const since=new Date(Date.now()-30*864e5).toISOString();
-const {data,error}=await pub.from("ads").select(COLS).in("status",["published","sold"]).gt("published_at",since).order("published_at",{ascending:false}).limit(100);
+const get=c=>pub.from("ads").select(c).in("status",["published","sold"]).gt("published_at",since).order("published_at",{ascending:false}).limit(100);
+let {data,error}=await get(COLS+",verified");if(error)({data,error}=await get(COLS));
 if(error){say("مش قادرين نحمّل الإعلانات. اتأكد من النت وحدّث الصفحة.");return}
 say("");ads=data.map(shape);render();
 const h=location.hash.match(/^#ad-(\d+)$/);if(h&&!opened){opened=true;const a=ads.find(x=>String(x.id)===h[1]);if(a)detail(a);else say("الإعلان ده مش متاح دلوقتي.")}}
@@ -219,7 +220,10 @@ async function showVisits(){const {data,error}=await db.rpc("visit_stats");$("vi
 $("visits").replaceChildren(...[[r.today,"زائر النهارده"],[r.week,"آخر 7 أيام"],[r.total,"من البداية"]].map(([n,l])=>{const d=el("div");d.append(el("b",String(n)),el("span",l));return d}))}
 const mail=p=>p+"@souq-maala.github.io";
 async function loadAccount(){if(!db)return;const {data:{session}}=await db.auth.getSession();$("acc").hidden=!!session;$("me").hidden=!session;$("my").replaceChildren();if(!session)return;
-const u=session.user;$("who").textContent=u.email.split("@")[0];
+const u=session.user,phone=u.email.split("@")[0];$("who").textContent=phone;
+const ver=await db.from("verified").select("phone").eq("user_id",u.id);$("vbox").hidden=!!ver.error;
+if(!ver.error){if(ver.data.length)$("vbox").replaceChildren(el("b","رقمك مؤكد ✓"));else{const l=el("a","أكد رقمك على واتساب","btn main");l.href="https://wa.me/201062263253?text="+encodeURIComponent("عايز أأكد رقمي في سوق المعلاوية\nالرقم: "+phone+"\nالكود: "+u.id.slice(0,6));l.target="_blank";l.rel="noopener";
+$("vbox").replaceChildren(el("p","ابعت الرسالة من واتساب بنفس رقم حسابك: "+phone),l,el("p","الكود: "+u.id.slice(0,6)+" — لو الزر ما فتحش ابعته للرقم 01062263253","note"))}}
 const {data,error}=await db.from("ads").select("*").eq("owner",u.id).order("created_at",{ascending:false});
 if(error){say("مش قادرين نجيب إعلاناتك دلوقتي.");return}
 $("my").replaceChildren(...data.map(shape).map(a=>{const x=el("article",null,"ad"),b=info(a);b.append(el("span",!a.ok?"مستني المراجعة":a.sold?"اتباع":"منشور","note"));
@@ -230,6 +234,7 @@ $("acc").onsubmit=async e=>{e.preventDefault();if(!db)return;const up=e.submitte
 const {data,error}=up?await db.auth.signUp(c):await db.auth.signInWithPassword(c);
 say(error?(up?"ما قدرناش نعمل الحساب. يمكن الرقم متسجل قبل كده.":"الرقم أو كلمة السر غلط."):up&&!data.session?"إنشاء الحسابات لسه مش متفعّل. كلّم الإدارة.":"");$("aw").value="";loadAccount()};
 $("out").onclick=async()=>{await db.auth.signOut();loadAccount()};
+$("vf").onsubmit=async e=>{e.preventDefault();const {data}=await db.rpc("verify_phone",{p:$("vp").value,code:$("vc").value});$("vr").textContent=data===true?"اتأكد الرقم.":"ما اتأكدش. راجع الرقم والكود.";if(data===true){$("vf").reset();load()}};
 view("home");load();countVisit();
 </script>
 </body>
