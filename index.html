@@ -72,6 +72,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 .zikr:hover .zt,.zikr:active .zt{animation-play-state:paused}
 @keyframes zikr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.zt{animation-duration:140s}}
+summary{cursor:pointer;font-weight:800;font-size:1.05rem}details>*+*{margin-top:10px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f3a8a">
@@ -149,14 +150,14 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <h2>لوحة الإدارة</h2>
 <form id="login"><label>الإيميل<input id="em" type="email" required></label><label>كلمة السر<input id="pw" type="password" required></label><button class="main">دخول</button></form>
 <div id="panel" hidden><div class="row"><button id="reload">تحديث</button><button id="logout">خروج</button></div>
-<form id="mf" class="box"><b>حسابات التجار (أول إعلان مجاناً وبعده 5 جنيه)</b><label>رقم حساب التاجر<input id="mp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><div class="row"><button class="main" value="on">خليه تاجر</button><button value="sub">سجّل اشتراك شهر (50 جنيه)</button><button value="off">ألغي</button></div><p id="mr" class="note" role="status"></p></form><form id="lf" class="box"><b>دليل الصنايعية وبانرات المحلات</b>
+<details class="box" id="ubox"><summary>👥 الحسابات <span id="ucount"></span></summary><input id="uq" inputmode="numeric" placeholder="ابحث برقم الموبايل" aria-label="بحث في الحسابات"><p id="um" class="note" role="status"></p><div class="grid" id="users"></div></details><details class="box"><summary>🛠️ الدليل والبانرات</summary><form id="lf"><b>دليل الصنايعية وبانرات المحلات</b>
 <label>النوع<select id="lk"><option value="worker">صنايعي في الدليل</option><option value="banner">بانر محل</option></select></label>
 <label>الاسم<input id="ln" required maxlength="60"></label>
 <label>الشغلانة أو نص الإعلان<input id="li" maxlength="150"></label>
 <label>رقم الموبايل<input id="lp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label>
 <label>صورة (اختياري)<input id="lm" type="file" accept="image/*"></label>
-<button class="main">أضف لمدة 30 يوم</button><p id="lr" class="note" role="status"></p></form><div class="grid" id="ladm" style="margin-bottom:12px"></div><div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
-<div class="grid" id="adm"></div></div>
+<button class="main">أضف لمدة 30 يوم</button><p id="lr" class="note" role="status"></p></form><div class="grid" id="ladm" style="margin-top:12px"></div></details><div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
+<details class="box" open><summary>📋 الإعلانات</summary><div class="grid" id="adm"></div></details></div>
 </section>
 <div class="box" style="margin:20px auto 0;text-align:center"><b>متصل بشبكة الواي فاي بتاعتنا؟</b><p class="note">لو موبايلك على الشبكة، اضغط الزر عشان تفتح صفحة الدخول وتكتب اسم المستخدم وكلمة السر. الزر مش هيشتغل وإنت على باقة الموبايل أو شبكة تانية.</p><a class="btn main" href="http://192.168.88.1/login">افتح صفحة دخول الشبكة</a></div>
 <p style="text-align:center;margin-top:20px"><button data-v="terms">شروط السوق</button></p>
@@ -215,7 +216,7 @@ const ok=session?(await db.rpc("is_admin")).data===true:false;
 $("login").hidden=ok;$("panel").hidden=!ok;if(session&&!ok)say("الحساب ده مش حساب إدارة.");if(!ok)return;
 const {data,error}=await db.from("ads").select("*").order("created_at",{ascending:false});
 if(error){say("حصل خطأ في لوحة الإدارة.");return}
-mine=data.map(shape);renderAdmin();try{localStorage.setItem("souq-admin","1")}catch(e){}showVisits();loadListings()}
+mine=data.map(shape);renderAdmin();try{localStorage.setItem("souq-admin","1")}catch(e){}showVisits();loadListings();loadUsers()}
 async function change(q){const {data,error}=await q.select("id");say(error||!data.length?"التعديل ما تمش. اتأكد إن حسابك متسجل كمدير.":"");await loadAdmin();await load()}
 function act(x,label,fn){const b=el("button",label);b.onclick=()=>{b.disabled=true;change(fn())};x.append(b)}
 function render(){
@@ -235,6 +236,9 @@ if(a.ok&&!a.sold){const left=Math.ceil((new Date(a.at).getTime()+30*864e5-Date.n
 b.append(el("span",left>0?"باقي "+left+" يوم":"انتهت مدته ومش ظاهر للناس","note"));
 act(b,"جدّد شهر مجاناً",()=>db.from("ads").update({published_at:new Date().toISOString()}).eq("id",a.id))}
 if(a.ok&&!a.sold)act(b,"علّم إنه اتباع",()=>db.from("ads").update({status:"sold"}).eq("id",a.id));
+const ed=el("button","تعديل");ed.onclick=()=>{ed.disabled=true;const f=el("form"),t=el("input"),pr=el("input"),d=el("textarea"),ok=el("button","احفظ","main");
+t.value=a.t;t.required=true;t.maxLength=60;t.setAttribute("aria-label","اسم الحاجة");pr.type="number";pr.min=1;pr.required=true;pr.value=a.p;pr.setAttribute("aria-label","السعر");d.value=a.d;d.maxLength=300;d.setAttribute("aria-label","الوصف");
+f.append(t,pr,d,ok);f.onsubmit=e=>{e.preventDefault();ok.disabled=true;change(db.from("ads").update({title:t.value.trim(),price:+pr.value,details:d.value.trim()}).eq("id",a.id))};b.append(f)};b.append(ed);
 const del=el("button","حذف");del.onclick=()=>{if(del.dataset.sure){del.disabled=true;change(db.from("ads").delete().eq("id",a.id))}else{del.dataset.sure=1;del.textContent="اضغط تاني للحذف"}};b.append(del);
 x.append(picture(a),b);return x}))}
 function view(v){["home","detail","add","pay","sent","admin","terms","account","cards","dir"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin();if(v==="account")loadAccount()}
@@ -297,11 +301,6 @@ const free=fee===0;$("fee").textContent=free?"الإعلان ده مجاناً �
 $("paybox").hidden=free;$("from").required=!free;$("from").closest("label").hidden=free}
 function promo(session){document.querySelectorAll(".promo").forEach(x=>x.hidden=!!session)}
 if(db)db.auth.onAuthStateChange((_,session)=>promo(session));else promo(null);
-$("mf").onsubmit=async e=>{e.preventDefault();if(e.submitter&&e.submitter.value==="sub"){const r=await db.rpc("subscribe_merchant",{p:$("mp").value});$("mr").textContent=r.data?"الاشتراك شغال لحد "+new Date(r.data).toLocaleDateString("ar-EG"):"ما تمش. اتأكد إن الرقم عامل حساب.";return}
-const on=!e.submitter||e.submitter.value==="on",{data}=await db.rpc("set_merchant",{p:$("mp").value,active:on});$("mr").textContent=data===true?(on?"بقى حساب تاجر.":"اتلغى حساب التاجر."):"ما تمش. اتأكد إن الرقم عامل حساب."};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-let ip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("install").hidden=false});
-$("install").onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$("install").hidden=true};
 const LC="id,kind,name,info,phone,image,until";
 function lcard(x){const a=el("article",null,"ad"),b=el("div",null,"body");if(x.image){const i=el("img",null,"pic");i.src=x.image;i.alt=x.name;i.style.cssText=x.kind==="banner"?"width:100%;height:auto;aspect-ratio:2/1;max-width:520px;margin:auto;display:block":"";a.append(i)}
 b.append(el("h3",x.name),el("span",x.info,"note"));const c=el("a","اتصل","btn");c.href="tel:"+x.phone;const w=el("a","واتساب","btn main");w.href="https://wa.me/2"+x.phone;w.target="_blank";w.rel="noopener";
@@ -319,6 +318,22 @@ function shrink(f){return new Promise(ok=>{if(!f)return ok(null);const i=new Ima
 $("lf").onsubmit=async e=>{e.preventDefault();const image=await shrink($("lm").files[0]);
 const {error}=await db.from("listings").insert({kind:$("lk").value,name:$("ln").value.trim(),info:$("li").value.trim(),phone:$("lp").value,image});
 $("lr").textContent=error?"ما اتضافش. اتأكد إنك شغّلت services.sql.":"اتضاف.";if(!error){$("lf").reset();loadListings();showListings()}};
+let users=[];
+async function loadUsers(){const {data,error}=await db.rpc("admin_users");if(error||!data){$("um").textContent="شغّل ملف admin.sql عشان الحسابات تظهر.";return}users=data;$("um").textContent="";drawUsers()}
+async function userDo(q,ok){const {data,error}=await q;await loadUsers();$("um").textContent=!error&&data?ok:"ما تمش."}
+function drawUsers(){$("ucount").textContent="("+users.length+")";const f=$("uq").value.trim();
+$("users").replaceChildren(...users.filter(u=>u.phone.includes(f)).slice(0,50).map(u=>{const a=el("article",null,"ad"),b=el("div",null,"body"),sub=u.sub_until&&new Date(u.sub_until)>new Date();
+b.append(el("h3",u.phone),el("span",(u.verified?"مؤكد ✓ · ":"")+(u.merchant?"تاجر · ":"")+(sub?"مشترك لحد "+new Date(u.sub_until).toLocaleDateString("ar-EG")+" · ":"")+"إعلاناته: "+u.ads,"note"));
+const btn=(t,fn,sure)=>{const x=el("button",t);x.onclick=()=>{if(sure&&!x.dataset.sure){x.dataset.sure=1;x.textContent=sure;return}x.disabled=true;fn()};b.append(x)};
+const act=(action,pw)=>db.rpc("admin_user_action",{p:u.phone,action,new_password:pw||null});
+btn(u.merchant?"إلغاء التاجر":"خليه تاجر",()=>userDo(db.rpc("set_merchant",{p:u.phone,active:!u.merchant}),"تم."),u.merchant?"اضغط تاني (هيلغي اشتراكه)":"");
+btn("اشتراك شهر (50)",()=>userDo(db.rpc("subscribe_merchant",{p:u.phone}),"الاشتراك اتسجل."),"اضغط تاني للتأكيد");
+if(!u.verified)btn("أكد رقمه",()=>userDo(act("verify"),"الرقم اتأكد."),"متأكد إنه رقمه؟ اضغط تاني");
+const pw=el("input");pw.placeholder="كلمة سر جديدة";pw.minLength=6;pw.setAttribute("aria-label","كلمة سر جديدة");b.append(pw);
+btn("غيّر كلمة السر",()=>{if(pw.value.length<6){$("um").textContent="كلمة السر 6 على الأقل.";drawUsers();return}userDo(act("password",pw.value),"كلمة السر اتغيرت.")});
+btn("حذف الحساب",()=>userDo(act("delete"),"الحساب اتحذف."),"اضغط تاني لحذف الحساب");
+a.append(b);return a}))}
+$("uq").oninput=drawUsers;
 view("home");load();showListings();countVisit();
 </script>
 </body>
