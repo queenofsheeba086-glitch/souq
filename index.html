@@ -136,12 +136,14 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <script>
 const SUPABASE_URL="https://iopkrxxezrdcsdllbnam.supabase.co";
 const SUPABASE_KEY="sb_publishable_Guzn-hXJHPUbeNVystvfhg_0fTWWLtA";
-const cats=["موبايلات","أجهزة منزلية","أثاث","زراعة ومواشي","موتوسيكلات وعجل","أخرى"];
+const cats=["موبايلات","أجهزة منزلية","أثاث","زراعة ومواشي","موتوسيكلات وعجل","ملابس","حاجات جديدة","أخرى"];
 const icons=['<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
 '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M7 6h3"/>',
 '<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 11h4v3h12v-3h4v7H2zM5 18v2M19 18v2"/>',
 '<path d="M12 22V10M12 10C12 5 8 3 4 3c0 5 3 7 8 7M12 14c0-4 4-6 8-6 0 4-3 6-8 6"/>',
 '<circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="M5 17l5-8h6l3 8M10 9l3 8M14 5h3"/>',
+'<path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 01-8 0z"/>',
+'<path d="M12 3l2.5 6 6.5.5-5 4.5 1.5 6.5L12 17l-5.5 3.5L8 14 3 9.500l6.500-.5z"/>',
 '<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>'];
 const $=id=>document.getElementById(id);
 const say=t=>$("msg").textContent=t;
