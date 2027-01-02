@@ -64,12 +64,21 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 .wp b{font:400 2.8rem/1.1 Lalezar,Cairo,sans-serif}.wp span{font-weight:800;font-size:1.2rem}
 .wi{flex:1;min-width:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:8px;font-size:.82rem;line-height:1.6}
 .wi b{font-size:1.5rem}.wi a{color:#0b5d3b;font-weight:800}
+.zikr{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;overflow:hidden;direction:ltr;background:#0b5d3b;color:#fff;font-weight:600;white-space:nowrap;padding-block:4px}
+.zt{display:flex;width:max-content;animation:zikr 45s linear infinite}
+.zt span{display:flex;direction:rtl}
+.zt i{font-style:normal;padding-inline:14px}
+.zt i::after{content:"✦";color:#ffc43d;margin-inline-start:28px}
+.zikr:hover .zt,.zikr:active .zt{animation-play-state:paused}
+@keyframes zikr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.zt{animation-duration:140s}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f3a8a">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
+<div class="zikr"><div class="zt"><span><i>اللهم صل وسلم وبارك على سيدنا محمد ﷺ</i><i>سبحان الله وبحمده، سبحان الله العظيم</i><i>الحمد لله</i><i>لا إله إلا الله</i><i>الله أكبر</i><i>أستغفر الله العظيم وأتوب إليه</i><i>لا حول ولا قوة إلا بالله</i><i>صلوا على النبي ﷺ</i></span><span aria-hidden="true"><i>اللهم صل وسلم وبارك على سيدنا محمد ﷺ</i><i>سبحان الله وبحمده، سبحان الله العظيم</i><i>الحمد لله</i><i>لا إله إلا الله</i><i>الله أكبر</i><i>أستغفر الله العظيم وأتوب إليه</i><i>لا حول ولا قوة إلا بالله</i><i>صلوا على النبي ﷺ</i></span></div></div>
 <header><div class="awning" aria-hidden="true"></div><div class="wrap">
 <h1>سوق <span>المعلاوية</span></h1>
 <p>المستعمل من أهل المعلا لأهل المعلا</p>
