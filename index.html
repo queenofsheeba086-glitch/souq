@@ -80,7 +80,8 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <form id="acc"><label>رقم الموبايل<input id="ap" inputmode="numeric" pattern="01[0125][0-9]{8}" placeholder="01xxxxxxxxx" required></label>
 <label>كلمة السر (6 حروف أو أرقام على الأقل)<input id="aw" type="password" minlength="6" required></label>
 <button class="main" value="in">دخول</button><button value="up">اعمل حساب جديد</button>
-<p id="ar" role="status" style="color:var(--red);font-weight:600;margin:0"></p><p class="note">لو نسيت كلمة السر كلّم الإدارة.</p></form>
+<p id="ar" role="status" style="color:var(--red);font-weight:600;margin:0"></p><button type="button" id="forgot">نسيت كلمة السر؟</button></form>
+<form id="rf" class="box" hidden><b>استعادة كلمة السر</b><label>رقم حسابك<input id="rp" inputmode="numeric" pattern="01[0125][0-9]{8}" required></label><a id="rl" class="btn" target="_blank" rel="noopener" href="https://wa.me/201062263253">1. اطلب الكود على واتساب</a><label>2. الكود اللي وصلك<input id="rc" inputmode="numeric" maxlength="6" required></label><label>كلمة السر الجديدة<input id="rw" type="password" minlength="6" required></label><button class="main">غيّر كلمة السر</button><p id="rr" class="note" role="status"></p></form>
 <div id="me" hidden><div class="row"><span id="who"></span><button id="out">خروج</button></div><div class="box" id="vbox"></div><div class="grid" id="my"></div></div></section>
 <section id="terms" hidden><div class="box"><h2>شروط السوق</h2>
 <ul>
@@ -120,7 +121,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <h2>لوحة الإدارة</h2>
 <form id="login"><label>الإيميل<input id="em" type="email" required></label><label>كلمة السر<input id="pw" type="password" required></label><button class="main">دخول</button></form>
 <div id="panel" hidden><div class="row"><button id="reload">تحديث</button><button id="logout">خروج</button></div>
-<form id="vf" class="box"><b>تأكيد رقم بائع</b><p class="note">أكد بس لو الرسالة جاتلك على واتساب من نفس الرقم.</p><label>رقم البائع<input id="vp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><label>الكود اللي في رسالته<input id="vc" required maxlength="6"></label><button class="main">أكد الرقم</button><p id="vr" class="note" role="status"></p></form><div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
+<form id="cf" class="box"><b>ابعت كود لعميل</b><p class="note">لما توصلك رسالة طلب كود، اكتب الرقم <u>اللي الرسالة جاية منه</u>.</p><label>رقم العميل<input id="cp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><button class="main">اعمل الكود</button><div id="cr" role="status"></div></form><div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
 <div class="grid" id="adm"></div></div>
 </section>
 <p style="text-align:center;margin-top:20px"><button data-v="terms">شروط السوق</button></p>
@@ -224,8 +225,11 @@ return (m[c]||(up?"ما قدرناش نعمل الحساب.":"ما قدرناش 
 async function loadAccount(){if(!db)return;const {data:{session}}=await db.auth.getSession();$("acc").hidden=!!session;$("me").hidden=!session;$("my").replaceChildren();if(!session)return;
 const u=session.user,phone=u.email.split("@")[0];$("who").textContent=phone;
 const ver=await db.from("verified").select("phone").eq("user_id",u.id);$("vbox").hidden=!!ver.error;
-if(!ver.error){if(ver.data.length)$("vbox").replaceChildren(el("b","رقمك مؤكد ✓"));else{const l=el("a","أكد رقمك على واتساب","btn main");l.href="https://wa.me/201062263253?text="+encodeURIComponent("عايز أأكد رقمي في سوق المعلاوية\nالرقم: "+phone+"\nالكود: "+u.id.slice(0,6));l.target="_blank";l.rel="noopener";
-$("vbox").replaceChildren(el("p","ابعت الرسالة من واتساب بنفس رقم حسابك: "+phone),l,el("p","الكود: "+u.id.slice(0,6)+" — لو الزر ما فتحش ابعته للرقم 01062263253","note"))}}
+if(!ver.error){if(ver.data.length)$("vbox").replaceChildren(el("b","رقمك مؤكد ✓"));else{
+const l=el("a","1. اطلب كود التأكيد على واتساب","btn main");l.href=ask("عايز كود تأكيد رقمي",phone);l.target="_blank";l.rel="noopener";
+const i=el("input");i.placeholder="2. اكتب الكود هنا";i.inputMode="numeric";i.maxLength=6;i.setAttribute("aria-label","كود التأكيد");
+const ok=el("button","أكد رقمي"),m=el("p",null,"note");ok.onclick=async()=>{const r=await db.rpc("use_code",{c:i.value});if(r.data===true){loadAccount();load()}else m.textContent=r.error?"الخدمة لسه مش متفعّلة.":"الكود غلط أو انتهى."};
+$("vbox").replaceChildren(el("b","أكد رقمك"),el("p","ابعت الطلب من واتساب رقم "+phone+"، وهنرد عليك بالكود."),l,i,ok,m)}}
 const {data,error}=await db.from("ads").select("*").eq("owner",u.id).order("created_at",{ascending:false});
 if(error){say("مش قادرين نجيب إعلاناتك دلوقتي.");return}
 $("my").replaceChildren(...data.map(shape).map(a=>{const x=el("article",null,"ad"),b=info(a);b.append(el("span",!a.ok?"مستني المراجعة":a.sold?"اتباع":"منشور","note"));
@@ -236,7 +240,15 @@ $("acc").onsubmit=async e=>{e.preventDefault();if(!db)return;const up=e.submitte
 const {data,error}=up?await db.auth.signUp(c):await db.auth.signInWithPassword(c);
 say(error?why(error,up):up&&!data.session?"إنشاء الحسابات لسه مش متفعّل. كلّم الإدارة.":"");$("ar").textContent=$("msg").textContent;$("aw").value="";loadAccount()};
 $("out").onclick=async()=>{await db.auth.signOut();loadAccount()};
-$("vf").onsubmit=async e=>{e.preventDefault();const {data}=await db.rpc("verify_phone",{p:$("vp").value,code:$("vc").value});$("vr").textContent=data===true?"اتأكد الرقم.":"ما اتأكدش. راجع الرقم والكود.";if(data===true){$("vf").reset();load()}};
+$("cf").onsubmit=async e=>{e.preventDefault();const p=$("cp").value,{data,error}=await db.rpc("admin_code",{p});
+if(error||!data){$("cr").textContent="ما اتعملش كود. اتأكد إن الرقم ده عامل حساب.";return}
+const l=el("a","ابعت الكود "+data+" على واتساب","btn main");l.href="https://wa.me/2"+p+"?text="+encodeURIComponent("كود سوق المعلاوية: "+data+"\nصالح 30 دقيقة. ما تديهوش لحد.");l.target="_blank";l.rel="noopener";$("cr").replaceChildren(l)};
+const ask=(what,p)=>"https://wa.me/201062263253?text="+encodeURIComponent(what+" في سوق المعلاوية\nرقمي: "+p);
+$("forgot").onclick=()=>{$("rf").hidden=!$("rf").hidden};
+$("rp").oninput=()=>{$("rl").href=ask("عايز كود استعادة كلمة السر",$("rp").value)};
+$("rf").onsubmit=async e=>{e.preventDefault();if(!db)return;const {data,error}=await db.rpc("reset_password",{p:$("rp").value,c:$("rc").value,new_password:$("rw").value});
+if(data!==true){$("rr").textContent=error?"الخدمة لسه مش متفعّلة. كلّم الإدارة.":"الكود غلط أو انتهى.";return}
+const r=await db.auth.signInWithPassword({email:mail($("rp").value),password:$("rw").value});$("rf").reset();$("rf").hidden=true;$("rr").textContent="";say(r.error?why(r.error):"");loadAccount()};
 view("home");load();countVisit();
 </script>
 </body>
