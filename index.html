@@ -76,6 +76,12 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <div class="grid" id="list"></div>
 </section>
 <section id="detail" hidden></section>
+<section id="account" hidden><h2>حسابي</h2>
+<form id="acc"><label>رقم الموبايل<input id="ap" inputmode="numeric" pattern="01[0125][0-9]{8}" placeholder="01xxxxxxxxx" required></label>
+<label>كلمة السر (6 حروف أو أرقام على الأقل)<input id="aw" type="password" minlength="6" required></label>
+<button class="main" value="in">دخول</button><button value="up">اعمل حساب جديد</button>
+<p class="note">لو نسيت كلمة السر كلّم الإدارة.</p></form>
+<div id="me" hidden><div class="row"><span id="who"></span><button id="out">خروج</button></div><div class="grid" id="my"></div></div></section>
 <section id="terms" hidden><div class="box"><h2>شروط السوق</h2>
 <ul>
 <li>رسوم الإعلان 20 جنيه، ومدة ظهوره 30 يوم.</li>
@@ -122,6 +128,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <footer><nav>
 <button data-v="home">الإعلانات</button>
 <button data-v="add">+ أضف إعلان</button>
+<button data-v="account">حسابي</button>
 <button data-v="admin">الإدارة</button>
 </nav></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -137,8 +144,8 @@ const icons=['<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2
 '<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>'];
 const $=id=>document.getElementById(id);
 const say=t=>$("msg").textContent=t;
-let opened=false,db=null,ads=[],mine=[],cat="الكل",pic="";let draft=null;
-try{if(SUPABASE_URL.startsWith("https://"))db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){}
+let opened=false,pub=null,db=null,ads=[],mine=[],cat="الكل",pic="";let draft=null;
+try{if(SUPABASE_URL.startsWith("https://")){db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);pub=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"souq-public"}})}}catch(e){}
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function picture(a){
 if(a.img){const i=el("img",null,"pic");i.src=a.img;i.alt=a.t;return i}
@@ -158,13 +165,14 @@ const shape=r=>({id:r.id,t:r.title,c:r.category,p:r.price,d:r.details,m:r.seller
 async function load(){
 if(!db){say("الموقع لسه ما اتربطش بقاعدة البيانات. ما تحولش فلوس.");return render()}
 const since=new Date(Date.now()-30*864e5).toISOString();
-const {data,error}=await db.from("ads").select(COLS).in("status",["published","sold"]).gt("published_at",since).order("published_at",{ascending:false}).limit(100);
+const {data,error}=await pub.from("ads").select(COLS).in("status",["published","sold"]).gt("published_at",since).order("published_at",{ascending:false}).limit(100);
 if(error){say("مش قادرين نحمّل الإعلانات. اتأكد من النت وحدّث الصفحة.");return}
 say("");ads=data.map(shape);render();
 const h=location.hash.match(/^#ad-(\d+)$/);if(h&&!opened){opened=true;const a=ads.find(x=>String(x.id)===h[1]);if(a)detail(a);else say("الإعلان ده مش متاح دلوقتي.")}}
 async function loadAdmin(){
 const {data:{session}}=db?await db.auth.getSession():{data:{session:null}};
-$("login").hidden=!!session;$("panel").hidden=!session;if(!session)return;
+const ok=session?(await db.rpc("is_admin")).data===true:false;
+$("login").hidden=ok;$("panel").hidden=!ok;if(session&&!ok)say("الحساب ده مش حساب إدارة.");if(!ok)return;
 const {data,error}=await db.from("ads").select("*").order("created_at",{ascending:false});
 if(error){say("حصل خطأ في لوحة الإدارة.");return}
 mine=data.map(shape);renderAdmin();try{localStorage.setItem("souq-admin","1")}catch(e){}showVisits()}
@@ -189,7 +197,7 @@ act(b,"جدّد شهر مجاناً",()=>db.from("ads").update({published_at:new
 if(a.ok&&!a.sold)act(b,"علّم إنه اتباع",()=>db.from("ads").update({status:"sold"}).eq("id",a.id));
 const del=el("button","حذف");del.onclick=()=>{if(del.dataset.sure){del.disabled=true;change(db.from("ads").delete().eq("id",a.id))}else{del.dataset.sure=1;del.textContent="اضغط تاني للحذف"}};b.append(del);
 x.append(picture(a),b);return x}))}
-function view(v){["home","detail","add","pay","sent","admin","terms"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin()}
+function view(v){["home","detail","add","pay","sent","admin","terms","account"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin();if(v==="account")loadAccount()}
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
 $("c").append(...cats.map(c=>el("option",c)));
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText("01062263253");$("copy").textContent="اتنسخ"}catch(e){$("copy").textContent="علّم على الرقم وانسخه"}};
@@ -206,9 +214,22 @@ draft=null;pic="";say("");$("f").reset();$("pf").reset();view("sent")};
 $("login").onsubmit=async e=>{e.preventDefault();if(!db)return;const {error}=await db.auth.signInWithPassword({email:$("em").value,password:$("pw").value});say(error?"الإيميل أو كلمة السر غلط.":"");$("pw").value="";loadAdmin()};
 $("logout").onclick=async()=>{await db.auth.signOut();mine=[];$("adm").replaceChildren();loadAdmin()};
 $("reload").onclick=loadAdmin;
-async function countVisit(){if(!db)return;try{if(localStorage.getItem("souq-admin"))return;let v=localStorage.getItem("souq-visitor");if(!v){v=crypto.randomUUID();localStorage.setItem("souq-visitor",v)}await db.from("visits").insert({visitor:v})}catch(e){}}
+async function countVisit(){if(!db)return;try{if(localStorage.getItem("souq-admin"))return;let v=localStorage.getItem("souq-visitor");if(!v){v=crypto.randomUUID();localStorage.setItem("souq-visitor",v)}await pub.from("visits").insert({visitor:v})}catch(e){}}
 async function showVisits(){const {data,error}=await db.rpc("visit_stats");$("visits").hidden=!!error||!data;if(error||!data)return;const r=data[0];
 $("visits").replaceChildren(...[[r.today,"زائر النهارده"],[r.week,"آخر 7 أيام"],[r.total,"من البداية"]].map(([n,l])=>{const d=el("div");d.append(el("b",String(n)),el("span",l));return d}))}
+const mail=p=>p+"@souq-maala.github.io";
+async function loadAccount(){if(!db)return;const {data:{session}}=await db.auth.getSession();$("acc").hidden=!!session;$("me").hidden=!session;$("my").replaceChildren();if(!session)return;
+const u=session.user;$("who").textContent=u.email.split("@")[0];
+const {data,error}=await db.from("ads").select("*").eq("owner",u.id).order("created_at",{ascending:false});
+if(error){say("مش قادرين نجيب إعلاناتك دلوقتي.");return}
+$("my").replaceChildren(...data.map(shape).map(a=>{const x=el("article",null,"ad"),b=info(a);b.append(el("span",!a.ok?"مستني المراجعة":a.sold?"اتباع":"منشور","note"));
+if(a.ok&&!a.sold){const s=el("button","اتباعت خلاص");s.onclick=async()=>{s.disabled=true;const {data:r}=await db.rpc("mark_sold",{ad_id:a.id});say(r?"":"التعديل ما تمش.");loadAccount();load()};b.append(s)}
+x.append(picture(a),b);return x}));
+if(!data.length)$("my").append(el("p","لسه ما ضفتش إعلانات من الحساب ده."))}
+$("acc").onsubmit=async e=>{e.preventDefault();if(!db)return;const up=e.submitter&&e.submitter.value==="up",c={email:mail($("ap").value),password:$("aw").value};
+const {data,error}=up?await db.auth.signUp(c):await db.auth.signInWithPassword(c);
+say(error?(up?"ما قدرناش نعمل الحساب. يمكن الرقم متسجل قبل كده.":"الرقم أو كلمة السر غلط."):up&&!data.session?"إنشاء الحسابات لسه مش متفعّل. كلّم الإدارة.":"");$("aw").value="";loadAccount()};
+$("out").onclick=async()=>{await db.auth.signOut();loadAccount()};
 view("home");load();countVisit();
 </script>
 </body>
