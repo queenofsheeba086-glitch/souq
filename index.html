@@ -79,6 +79,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <p class="note" id="msg" role="status"></p>
 <button id="install" class="main" hidden style="width:100%;margin-bottom:10px">نزّل تطبيق السوق على موبايلك</button>
 <section id="home">
+<div class="box promo" hidden style="border-color:var(--red);text-align:center"><b style="font-size:1.15rem">🎁 أول إعلان ليك مجاناً</b><p class="note">اعمل حساب برقم موبايلك، وانشر أول إعلان من غير ولا جنيه، وتابع إعلاناتك من "حسابي". للتجار كمان: الأول مجاناً وبعده 5 جنيه بس.</p><button type="button" class="main" data-v="account">اعمل حساب دلوقتي</button></div>
 <button data-v="cards" style="width:100%;margin-bottom:10px;background:#f7941d;border-color:#f7941d;color:#231400;font-weight:800">أسعار كروت شبكة الواي فاي</button>
 <div class="chips" id="chips"></div>
 <div class="bar"><span class="note" id="count" style="margin:0"></span>
@@ -96,7 +97,8 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <section id="cards" hidden><h2>أسعار كروت الشبكة</h2><div class="grid"><article class="wc"><div class="wp"><b>10</b><span>جنيهات</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>1 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span></div></article><article class="wc"><div class="wp"><b>25</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>3 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span></div></article><article class="wc"><div class="wp"><b>40</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>5 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span></div></article><article class="wc"><div class="wp"><b>70</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>10 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span></div></article><article class="wc"><div class="wp"><b>150</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>25 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span><a href="https://wa.me/201153733365?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%A7%D8%B1%D8%AA%2025%20%D8%AC%D9%8A%D8%AC%D8%A7" target="_blank" rel="noopener">اطلبه على واتساب</a></div></article></div><p style="font-weight:800">للتواصل: <bdi dir="ltr" style="user-select:all">01151560150</bdi></p><button data-v="home">رجوع للإعلانات</button></section>
 <section id="terms" hidden><div class="box"><h2>شروط السوق</h2>
 <ul>
-<li>رسوم الإعلان 20 جنيه، وللتاجر المعتمد 5 جنيه. مدة الظهور 30 يوم.</li>
+<li>رسوم الإعلان 10 جنيه، وللتاجر المعتمد 5 جنيه. مدة الظهور 30 يوم.</li>
+<li>أول إعلان لكل حساب مجاناً، مرة واحدة للحساب ولرقم البائع.</li>
 <li>لو الحاجة ما اتباعتش، كلّم الإدارة تجدد الإعلان شهر مجاناً.</li>
 <li>الإعلان بينزل بعد مراجعة الإدارة والتأكد من وصول الرسوم.</li>
 <li>الإدارة من حقها ترفض أو تحذف أي إعلان مخالف. لو اترفض قبل النشر، الرسوم بترجع لصاحبها.</li>
@@ -108,6 +110,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 </ul></div><button data-v="home">رجوع للإعلانات</button></section>
 <section id="add" hidden>
 <h2>أضف إعلانك</h2>
+<div class="box promo" hidden style="border-color:var(--red);text-align:center"><b style="font-size:1.15rem">🎁 أول إعلان ليك مجاناً</b><p class="note">اعمل حساب برقم موبايلك، وانشر أول إعلان من غير ولا جنيه، وتابع إعلاناتك من "حسابي". للتجار كمان: الأول مجاناً وبعده 5 جنيه بس.</p><button type="button" class="main" data-v="account">اعمل حساب دلوقتي</button></div>
 <form id="f">
 <label>اسم الحاجة<input id="t" required maxlength="60"></label>
 <label>القسم<select id="c"></select></label>
@@ -122,7 +125,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <section id="pay" hidden>
 <h2>رسوم الإعلان</h2>
 <form id="pf">
-<div class="box"><span class="price" id="fee">20 جنيه</span><p>حوّل الرسوم على <b>رقم واحد</b> من الرقمين.<br><b>فودافون كاش أو إنستاباي</b> (في إنستاباي اختار التحويل برقم الموبايل):<br> <b dir="ltr" style="user-select:all;font-size:1.2rem">01062263253</b> <button type="button" id="copy">انسخ الرقم</button><br><b>محفظة اتصالات كاش (e&amp; money):</b><br> <b dir="ltr" style="user-select:all;font-size:1.2rem">01153733365</b> <button type="button" id="copy2">انسخ الرقم</button></p><p class="note" style="margin:0">الإعلان بينزل بعد ما الإدارة تتأكد من وصول الفلوس، ويفضل 30 يوم.</p></div>
+<div class="box"><span class="price" id="fee">10 جنيه</span><div id="paybox"><p>حوّل الرسوم على <b>رقم واحد</b> من الرقمين.<br><b>فودافون كاش أو إنستاباي</b> (في إنستاباي اختار التحويل برقم الموبايل):<br> <b dir="ltr" style="user-select:all;font-size:1.2rem">01062263253</b> <button type="button" id="copy">انسخ الرقم</button><br><b>محفظة اتصالات كاش (e&amp; money):</b><br> <b dir="ltr" style="user-select:all;font-size:1.2rem">01153733365</b> <button type="button" id="copy2">انسخ الرقم</button></p></div><p class="note" style="margin:0">الإعلان بينزل بعد ما الإدارة تتأكد من وصول الفلوس، ويفضل 30 يوم.</p></div>
 <label>الرقم اللي حوّلت منه<input id="from" inputmode="numeric" pattern="01[0125][0-9]{8}" placeholder="01xxxxxxxxx" required></label>
 <button class="main">ابعت الإعلان للمراجعة</button>
 </form>
@@ -132,7 +135,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <h2>لوحة الإدارة</h2>
 <form id="login"><label>الإيميل<input id="em" type="email" required></label><label>كلمة السر<input id="pw" type="password" required></label><button class="main">دخول</button></form>
 <div id="panel" hidden><div class="row"><button id="reload">تحديث</button><button id="logout">خروج</button></div>
-<form id="cf" class="box"><b>ابعت كود لعميل</b><p class="note">لما توصلك رسالة طلب كود، اكتب الرقم <u>اللي الرسالة جاية منه</u>.</p><label>رقم العميل<input id="cp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><button class="main">اعمل الكود</button><div id="cr" role="status"></div></form><form id="mf" class="box"><b>حسابات التجار (الإعلان بـ5 جنيه)</b><label>رقم حساب التاجر<input id="mp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><div class="row"><button class="main" value="on">خليه تاجر</button><button value="off">ألغي</button></div><p id="mr" class="note" role="status"></p></form><div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
+<form id="cf" class="box"><b>ابعت كود لعميل</b><p class="note">لما توصلك رسالة طلب كود، اكتب الرقم <u>اللي الرسالة جاية منه</u>.</p><label>رقم العميل<input id="cp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><button class="main">اعمل الكود</button><div id="cr" role="status"></div></form><form id="mf" class="box"><b>حسابات التجار (أول إعلان مجاناً وبعده 5 جنيه)</b><label>رقم حساب التاجر<input id="mp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><div class="row"><button class="main" value="on">خليه تاجر</button><button value="off">ألغي</button></div><p id="mr" class="note" role="status"></p></form><div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
 <div class="grid" id="adm"></div></div>
 </section>
 <div class="box" style="margin:20px auto 0;text-align:center"><b>متصل بشبكة الواي فاي بتاعتنا؟</b><p class="note">لو موبايلك على الشبكة، اضغط الزر عشان تفتح صفحة الدخول وتكتب اسم المستخدم وكلمة السر. الزر مش هيشتغل وإنت على باقة الموبايل أو شبكة تانية.</p><a class="btn main" href="http://192.168.88.1/login">افتح صفحة دخول الشبكة</a></div>
@@ -177,7 +180,7 @@ const url=location.origin+location.pathname+"#ad-"+a.id,sh=el("a","مشاركة 
 sh.href="https://wa.me/?text="+encodeURIComponent(a.t+" - "+a.p+" جنيه\nعلى سوق المعلاوية:\n"+url);sh.target="_blank";sh.rel="noopener";x.append(el("p"),sh);
 $("detail").replaceChildren(back,x);view("detail")}
 const COLS="id,title,category,price,details,seller_phone,image,status,published_at";
-const shape=r=>({id:r.id,t:r.title,c:r.category,p:r.price,d:r.details,m:r.seller_phone,img:r.image,sold:r.status==="sold",ok:r.status!=="pending",from:r.paid_from,at:r.published_at,v:!!r.verified,fee:r.fee||20});
+const shape=r=>({id:r.id,t:r.title,c:r.category,p:r.price,d:r.details,m:r.seller_phone,img:r.image,sold:r.status==="sold",ok:r.status!=="pending",from:r.paid_from,at:r.published_at,v:!!r.verified,fee:r.fee??10});
 async function load(){
 if(!db){say("الموقع لسه ما اتربطش بقاعدة البيانات. ما تحولش فلوس.");return render()}
 const since=new Date(Date.now()-30*864e5).toISOString();
@@ -206,8 +209,8 @@ function renderAdmin(){
 const wait=mine.filter(a=>!a.ok).length;
 $("stats").replaceChildren(...[[wait,"مستني المراجعة"],[mine.length-wait,"منشور"],[mine.filter(a=>a.ok).reduce((t,a)=>t+a.fee,0),"جنيه رسوم"]].map(([n,l])=>{const d=el("div");d.append(el("b",String(n)),el("span",l));return d}));
 $("adm").replaceChildren(...[...mine].sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)).map(a=>{const x=el("article",null,"ad"),b=info(a);
-b.append(el("span",a.d),el("span","البائع: "+a.m,"note"),el("span","حوّل من: "+a.from,"note"),el("span","المطلوب: "+a.fee+" جنيه","note"),el("span",a.ok?"منشور":"مستني المراجعة","note"));
-if(!a.ok)act(b,"وصلت الفلوس، انشر",()=>db.from("ads").update({status:"published",published_at:new Date().toISOString()}).eq("id",a.id));
+b.append(el("span",a.d),el("span","البائع: "+a.m,"note"),el("span",a.fee?"حوّل من: "+a.from:"أول إعلان مجاني","note"),el("span","المطلوب: "+a.fee+" جنيه","note"),el("span",a.ok?"منشور":"مستني المراجعة","note"));
+if(!a.ok)act(b,a.fee?"وصلت الفلوس، انشر":"انشر (مجاني)",()=>db.from("ads").update({status:"published",published_at:new Date().toISOString()}).eq("id",a.id));
 if(a.ok&&!a.sold){const left=Math.ceil((new Date(a.at).getTime()+30*864e5-Date.now())/864e5);
 b.append(el("span",left>0?"باقي "+left+" يوم":"انتهت مدته ومش ظاهر للناس","note"));
 act(b,"جدّد شهر مجاناً",()=>db.from("ads").update({published_at:new Date().toISOString()}).eq("id",a.id))}
@@ -223,9 +226,9 @@ $("q").oninput=()=>{render();view("home")};
 $("sort").onchange=render;
 $("img").onchange=e=>{pic="";const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const k=Math.min(1,600/i.width),cv=document.createElement("canvas");cv.width=i.width*k;cv.height=i.height*k;cv.getContext("2d").drawImage(i,0,0,cv.width,cv.height);pic=cv.toDataURL("image/jpeg",.6);URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
 $("f").onsubmit=e=>{e.preventDefault();if(!db){say("الموقع لسه ما اتربطش، ما تحولش فلوس.");return view("home")}
-showFee();draft={title:$("t").value.trim(),category:$("c").value,price:+$("p").value,details:$("d").value.trim(),seller_phone:$("m").value};view("pay")};
+draft={title:$("t").value.trim(),category:$("c").value,price:+$("p").value,details:$("d").value.trim(),seller_phone:$("m").value};view("pay");showFee(draft.seller_phone)};
 $("pf").onsubmit=async e=>{e.preventDefault();if(!draft)return view("add");const b=e.submitter;b.disabled=true;
-const {error}=await db.from("ads").insert({...draft,image:pic||null,paid_from:$("from").value});b.disabled=false;
+const {error}=await db.from("ads").insert({...draft,image:pic||null,paid_from:$("from").value||null});b.disabled=false;
 if(error){say("الإعلان ما اتبعتش. حاول تاني، وما تحولش مرة تانية.");window.scrollTo(0,0);return}
 draft=null;pic="";say("");$("f").reset();$("pf").reset();view("sent")};
 $("login").onsubmit=async e=>{e.preventDefault();if(!db)return;const {error}=await db.auth.signInWithPassword({email:$("em").value,password:$("pw").value});say(error?"الإيميل أو كلمة السر غلط.":"");$("pw").value="";loadAdmin()};
@@ -239,8 +242,8 @@ function why(e,up){const c=e.code||"",m={signup_disabled:"التسجيل مقف�
 return (m[c]||(up?"ما قدرناش نعمل الحساب.":"ما قدرناش ندخلك."))+" ("+(c||e.message)+")"}
 async function loadAccount(){if(!db)return;const {data:{session}}=await db.auth.getSession();$("acc").hidden=!!session;$("me").hidden=!session;$("my").replaceChildren();if(!session)return;
 const u=session.user,phone=u.email.split("@")[0];$("who").textContent=phone;
-const shop=await isMerchant(u.id);$("mbox").replaceChildren(shop?el("b","حساب تاجر ✓ — الإعلان بـ5 جنيه"):el("span","عندك محل؟ "));
-if(!shop){const l=el("a","اطلب حساب تاجر (الإعلان بـ5 جنيه)","btn");l.href=ask("عايز حساب تاجر",phone);l.target="_blank";l.rel="noopener";$("mbox").append(l)}
+const shop=await isMerchant(u.id);$("mbox").replaceChildren(shop?el("b","حساب تاجر ✓ — الإعلان بـ5 جنيه بعد الأول المجاني"):el("span","عندك محل؟ "));
+if(!shop){const l=el("a","اطلب حساب تاجر (أول إعلان مجاناً وبعده 5 جنيه)","btn");l.href=ask("عايز حساب تاجر",phone);l.target="_blank";l.rel="noopener";$("mbox").append(l)}
 const ver=await db.from("verified").select("phone").eq("user_id",u.id);$("vbox").hidden=!!ver.error;
 if(!ver.error){if(ver.data.length)$("vbox").replaceChildren(el("b","رقمك مؤكد ✓"));else{
 const l=el("a","1. اطلب كود التأكيد على واتساب","btn main");l.href=ask("عايز كود تأكيد رقمي",phone);l.target="_blank";l.rel="noopener";
@@ -267,7 +270,13 @@ $("rf").onsubmit=async e=>{e.preventDefault();if(!db)return;const {data,error}=a
 if(data!==true){$("rr").textContent=error?"الخدمة لسه مش متفعّلة. كلّم الإدارة.":"الكود غلط أو انتهى.";return}
 const r=await db.auth.signInWithPassword({email:mail($("rp").value),password:$("rw").value});$("rf").reset();$("rf").hidden=true;$("rr").textContent="";say(r.error?why(r.error):"");loadAccount()};
 async function isMerchant(id){const {data,error}=await db.from("merchants").select("phone").eq("user_id",id);return !error&&data.length>0}
-async function showFee(){$("fee").textContent="...";const {data:{session}}=await db.auth.getSession();$("fee").textContent=(session&&await isMerchant(session.user.id)?5:20)+" جنيه"}
+async function showFee(phone){$("fee").textContent="...";
+let {data:fee,error}=await db.rpc("my_fee",{p:phone});
+if(error||typeof fee!=="number"){const {data:{session}}=await db.auth.getSession();fee=session&&await isMerchant(session.user.id)?5:10}
+const free=fee===0;$("fee").textContent=free?"أول إعلان مجاناً 🎁":fee+" جنيه";
+$("paybox").hidden=free;$("from").required=!free;$("from").closest("label").hidden=free}
+function promo(session){document.querySelectorAll(".promo").forEach(x=>x.hidden=!!session)}
+if(db)db.auth.onAuthStateChange((_,session)=>promo(session));else promo(null);
 $("mf").onsubmit=async e=>{e.preventDefault();const on=!e.submitter||e.submitter.value==="on",{data}=await db.rpc("set_merchant",{p:$("mp").value,active:on});$("mr").textContent=data===true?(on?"بقى حساب تاجر.":"اتلغى حساب التاجر."):"ما تمش. اتأكد إن الرقم عامل حساب."};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 let ip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("install").hidden=false});
