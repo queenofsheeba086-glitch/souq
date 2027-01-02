@@ -80,7 +80,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <form id="acc"><label>رقم الموبايل<input id="ap" inputmode="numeric" pattern="01[0125][0-9]{8}" placeholder="01xxxxxxxxx" required></label>
 <label>كلمة السر (6 حروف أو أرقام على الأقل)<input id="aw" type="password" minlength="6" required></label>
 <button class="main" value="in">دخول</button><button value="up">اعمل حساب جديد</button>
-<p class="note">لو نسيت كلمة السر كلّم الإدارة.</p></form>
+<p id="ar" role="status" style="color:var(--red);font-weight:600;margin:0"></p><p class="note">لو نسيت كلمة السر كلّم الإدارة.</p></form>
 <div id="me" hidden><div class="row"><span id="who"></span><button id="out">خروج</button></div><div class="box" id="vbox"></div><div class="grid" id="my"></div></div></section>
 <section id="terms" hidden><div class="box"><h2>شروط السوق</h2>
 <ul>
@@ -219,6 +219,8 @@ async function countVisit(){if(!db)return;try{if(localStorage.getItem("souq-admi
 async function showVisits(){const {data,error}=await db.rpc("visit_stats");$("visits").hidden=!!error||!data;if(error||!data)return;const r=data[0];
 $("visits").replaceChildren(...[[r.today,"زائر النهارده"],[r.week,"آخر 7 أيام"],[r.total,"من البداية"]].map(([n,l])=>{const d=el("div");d.append(el("b",String(n)),el("span",l));return d}))}
 const mail=p=>p+"@souq-maala.github.io";
+function why(e,up){const c=e.code||"",m={signup_disabled:"التسجيل مقفول في الإعدادات.",email_provider_disabled:"الدخول بالإيميل مقفول في الإعدادات.",user_already_exists:"الرقم ده متسجل قبل كده. اضغط دخول.",over_email_send_rate_limit:"محاولات كتير. تأكيد الإيميل لازم يتقفل من الإعدادات.",email_not_confirmed:"تأكيد الإيميل لسه شغال في الإعدادات.",email_address_invalid:"قاعدة البيانات رافضة صيغة الحساب.",weak_password:"كلمة السر ضعيفة، خليها أطول.",invalid_credentials:"الرقم أو كلمة السر غلط."};
+return (m[c]||(up?"ما قدرناش نعمل الحساب.":"ما قدرناش ندخلك."))+" ("+(c||e.message)+")"}
 async function loadAccount(){if(!db)return;const {data:{session}}=await db.auth.getSession();$("acc").hidden=!!session;$("me").hidden=!session;$("my").replaceChildren();if(!session)return;
 const u=session.user,phone=u.email.split("@")[0];$("who").textContent=phone;
 const ver=await db.from("verified").select("phone").eq("user_id",u.id);$("vbox").hidden=!!ver.error;
@@ -232,7 +234,7 @@ x.append(picture(a),b);return x}));
 if(!data.length)$("my").append(el("p","لسه ما ضفتش إعلانات من الحساب ده."))}
 $("acc").onsubmit=async e=>{e.preventDefault();if(!db)return;const up=e.submitter&&e.submitter.value==="up",c={email:mail($("ap").value),password:$("aw").value};
 const {data,error}=up?await db.auth.signUp(c):await db.auth.signInWithPassword(c);
-say(error?(up?"ما قدرناش نعمل الحساب. يمكن الرقم متسجل قبل كده.":"الرقم أو كلمة السر غلط."):up&&!data.session?"إنشاء الحسابات لسه مش متفعّل. كلّم الإدارة.":"");$("aw").value="";loadAccount()};
+say(error?why(error,up):up&&!data.session?"إنشاء الحسابات لسه مش متفعّل. كلّم الإدارة.":"");$("ar").textContent=$("msg").textContent;$("aw").value="";loadAccount()};
 $("out").onclick=async()=>{await db.auth.signOut();loadAccount()};
 $("vf").onsubmit=async e=>{e.preventDefault();const {data}=await db.rpc("verify_phone",{p:$("vp").value,code:$("vc").value});$("vr").textContent=data===true?"اتأكد الرقم.":"ما اتأكدش. راجع الرقم والكود.";if(data===true){$("vf").reset();load()}};
 view("home");load();countVisit();
