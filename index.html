@@ -73,6 +73,9 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 @keyframes zikr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.zt{animation-duration:140s}}
 summary{cursor:pointer;font-weight:800;font-size:1.05rem}details>*+*{margin-top:10px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.hd>div{min-width:0}.dua{margin:0;flex:0 0 116px;text-align:center;font-size:.68rem;font-weight:800;line-height:1.5;color:var(--accent)}
+.dua img{display:block;width:100%;border-radius:12px;border:2px solid var(--tag);margin-bottom:4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f3a8a">
@@ -81,8 +84,9 @@ summary{cursor:pointer;font-weight:800;font-size:1.05rem}details>*+*{margin-top:
 <body>
 <div class="zikr"><div class="zt"><span><i>اللهم صل وسلم وبارك على سيدنا محمد ﷺ</i><i>سبحان الله وبحمده، سبحان الله العظيم</i><i>الحمد لله</i><i>لا إله إلا الله</i><i>الله أكبر</i><i>أستغفر الله العظيم وأتوب إليه</i><i>لا حول ولا قوة إلا بالله</i><i>صلوا على النبي ﷺ</i></span><span aria-hidden="true"><i>اللهم صل وسلم وبارك على سيدنا محمد ﷺ</i><i>سبحان الله وبحمده، سبحان الله العظيم</i><i>الحمد لله</i><i>لا إله إلا الله</i><i>الله أكبر</i><i>أستغفر الله العظيم وأتوب إليه</i><i>لا حول ولا قوة إلا بالله</i><i>صلوا على النبي ﷺ</i></span></div></div>
 <header><div class="awning" aria-hidden="true"></div><div class="wrap">
-<h1>سوق <span>المعلاوية</span></h1>
+<div class="hd"><div><h1>سوق <span>المعلاوية</span></h1>
 <p>المستعمل من أهل المعلا لأهل المعلا</p>
+</div><figure class="dua"><img src="dua.jpg" alt="اللهم صل وسلم وبارك على سيدنا محمد"></figure></div>
 <input id="q" type="search" placeholder="بتدور على إيه؟" aria-label="بحث">
 </div></header>
 <main class="wrap">
@@ -162,6 +166,7 @@ summary{cursor:pointer;font-weight:800;font-size:1.05rem}details>*+*{margin-top:
 <div class="box" style="margin:20px auto 0;text-align:center"><b>متصل بشبكة الواي فاي بتاعتنا؟</b><p class="note">لو موبايلك على الشبكة، اضغط الزر عشان تفتح صفحة الدخول وتكتب اسم المستخدم وكلمة السر. الزر مش هيشتغل وإنت على باقة الموبايل أو شبكة تانية.</p><a class="btn main" href="http://192.168.88.1/login">افتح صفحة دخول الشبكة</a></div>
 <p style="text-align:center;margin-top:20px"><button data-v="terms">شروط السوق</button></p>
 <p class="note" style="text-align:center">فكرة وإدارة <b>حسام أبو عرابى</b> لخدمة أهل المعلا</p>
+<p class="note" style="text-align:center;font-weight:800;color:var(--accent)">أمى حياتى وأخى وأبى لهم دعاء فى صلاتى</p>
 </main>
 <footer><nav>
 <button data-v="home">الإعلانات</button>
