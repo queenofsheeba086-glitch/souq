@@ -90,6 +90,8 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <section id="home">
 <div class="box promo" hidden style="border-color:var(--red);text-align:center"><b style="font-size:1.15rem">🎁 أول إعلان ليك مجاناً</b><p class="note">اعمل حساب برقم موبايلك، وانشر أول إعلان من غير ولا جنيه، وتابع إعلاناتك من "حسابي". للتجار كمان: الأول مجاناً وبعده 5 جنيه بس.</p><button type="button" class="main" data-v="account">اعمل حساب دلوقتي</button></div>
 <button data-v="cards" style="width:100%;margin-bottom:10px;background:#f7941d;border-color:#f7941d;color:#231400;font-weight:800">أسعار كروت شبكة الواي فاي</button>
+<div id="banners"></div>
+<button data-v="dir" style="width:100%;margin-bottom:10px;font-weight:800">🛠️ دليل الصنايعية</button>
 <div class="chips" id="chips"></div>
 <div class="bar"><span class="note" id="count" style="margin:0"></span>
 <select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="low">الأرخص</option><option value="high">الأغلى</option></select></div>
@@ -104,9 +106,12 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <form id="rf" class="box" hidden><b>استعادة كلمة السر</b><label>رقم حسابك<input id="rp" inputmode="numeric" pattern="01[0125][0-9]{8}" required></label><a id="rl" class="btn" target="_blank" rel="noopener" href="https://wa.me/201062263253">1. اطلب الكود على واتساب</a><label>2. الكود اللي وصلك<input id="rc" inputmode="numeric" maxlength="6" required></label><label>كلمة السر الجديدة<input id="rw" type="password" minlength="6" required></label><button class="main">غيّر كلمة السر</button><p id="rr" class="note" role="status"></p></form>
 <div id="me" hidden><div class="row"><span id="who"></span><button id="out">خروج</button></div><div class="box" id="mbox"></div><div class="box" id="vbox"></div><div class="grid" id="my"></div></div></section>
 <section id="cards" hidden><h2>أسعار كروت الشبكة</h2><div class="grid"><article class="wc"><div class="wp"><b>10</b><span>جنيهات</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>1 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span></div></article><article class="wc"><div class="wp"><b>25</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>3 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span></div></article><article class="wc"><div class="wp"><b>40</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>5 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span></div></article><article class="wc"><div class="wp"><b>70</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>10 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span></div></article><article class="wc"><div class="wp"><b>150</b><span>جنيه</span></div><div class="wi"><span>كارت شبكة الواي فاي</span><b>25 جيجا</b><span>الصلاحية: 30 يوم من بدء الاستخدام</span><a href="https://wa.me/201153733365?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%A7%D8%B1%D8%AA%2025%20%D8%AC%D9%8A%D8%AC%D8%A7" target="_blank" rel="noopener">اطلبه على واتساب</a></div></article></div><p style="font-weight:800">للتواصل: <bdi dir="ltr" style="user-select:all">01151560150</bdi></p><button data-v="home">رجوع للإعلانات</button></section>
+<section id="dir" hidden><h2>دليل الصنايعية</h2><div class="grid" id="workers"></div>
+<div class="box" style="margin-top:12px"><b>صنايعي أو صاحب محل؟</b><p class="note">اشترك في الدليل، أو اعمل بانر لمحلك في أول صفحة السوق.</p><a class="btn main" target="_blank" rel="noopener" href="https://wa.me/201062263253?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D9%8A%D8%B9%D9%8A%D8%A9">اشترك في الدليل</a> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/201062263253?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%86%D8%B1%20%D9%84%D9%85%D8%AD%D9%84%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D9%88%D9%82">اطلب بانر</a></div><button data-v="home">رجوع للإعلانات</button></section>
 <section id="terms" hidden><div class="box"><h2>شروط السوق</h2>
 <ul>
 <li>رسوم الإعلان 10 جنيه، وللتاجر المعتمد 5 جنيه. مدة الظهور 30 يوم.</li>
+<li>اشتراك التاجر 50 جنيه في الشهر، وإعلاناته فيه بلا حد.</li>
 <li>أول إعلان لكل حساب مجاناً، مرة واحدة للحساب ولرقم البائع.</li>
 <li>لو الحاجة ما اتباعتش، كلّم الإدارة تجدد الإعلان شهر مجاناً.</li>
 <li>الإعلان بينزل بعد مراجعة الإدارة والتأكد من وصول الرسوم.</li>
@@ -144,7 +149,13 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <h2>لوحة الإدارة</h2>
 <form id="login"><label>الإيميل<input id="em" type="email" required></label><label>كلمة السر<input id="pw" type="password" required></label><button class="main">دخول</button></form>
 <div id="panel" hidden><div class="row"><button id="reload">تحديث</button><button id="logout">خروج</button></div>
-<form id="cf" class="box"><b>ابعت كود لعميل</b><p class="note">لما توصلك رسالة طلب كود، اكتب الرقم <u>اللي الرسالة جاية منه</u>.</p><label>رقم العميل<input id="cp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><button class="main">اعمل الكود</button><div id="cr" role="status"></div></form><form id="mf" class="box"><b>حسابات التجار (أول إعلان مجاناً وبعده 5 جنيه)</b><label>رقم حساب التاجر<input id="mp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><div class="row"><button class="main" value="on">خليه تاجر</button><button value="off">ألغي</button></div><p id="mr" class="note" role="status"></p></form><div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
+<form id="cf" class="box"><b>ابعت كود لعميل</b><p class="note">لما توصلك رسالة طلب كود، اكتب الرقم <u>اللي الرسالة جاية منه</u>.</p><label>رقم العميل<input id="cp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><button class="main">اعمل الكود</button><div id="cr" role="status"></div></form><form id="mf" class="box"><b>حسابات التجار (أول إعلان مجاناً وبعده 5 جنيه)</b><label>رقم حساب التاجر<input id="mp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label><div class="row"><button class="main" value="on">خليه تاجر</button><button value="sub">سجّل اشتراك شهر (50 جنيه)</button><button value="off">ألغي</button></div><p id="mr" class="note" role="status"></p></form><form id="lf" class="box"><b>دليل الصنايعية وبانرات المحلات</b>
+<label>النوع<select id="lk"><option value="worker">صنايعي في الدليل</option><option value="banner">بانر محل</option></select></label>
+<label>الاسم<input id="ln" required maxlength="60"></label>
+<label>الشغلانة أو نص الإعلان<input id="li" maxlength="150"></label>
+<label>رقم الموبايل<input id="lp" pattern="01[0125][0-9]{8}" inputmode="numeric" required></label>
+<label>صورة (اختياري)<input id="lm" type="file" accept="image/*"></label>
+<button class="main">أضف لمدة 30 يوم</button><p id="lr" class="note" role="status"></p></form><div class="grid" id="ladm" style="margin-bottom:12px"></div><div class="stats" id="stats"></div><div class="stats" id="visits" hidden></div>
 <div class="grid" id="adm"></div></div>
 </section>
 <div class="box" style="margin:20px auto 0;text-align:center"><b>متصل بشبكة الواي فاي بتاعتنا؟</b><p class="note">لو موبايلك على الشبكة، اضغط الزر عشان تفتح صفحة الدخول وتكتب اسم المستخدم وكلمة السر. الزر مش هيشتغل وإنت على باقة الموبايل أو شبكة تانية.</p><a class="btn main" href="http://192.168.88.1/login">افتح صفحة دخول الشبكة</a></div>
@@ -204,7 +215,7 @@ const ok=session?(await db.rpc("is_admin")).data===true:false;
 $("login").hidden=ok;$("panel").hidden=!ok;if(session&&!ok)say("الحساب ده مش حساب إدارة.");if(!ok)return;
 const {data,error}=await db.from("ads").select("*").order("created_at",{ascending:false});
 if(error){say("حصل خطأ في لوحة الإدارة.");return}
-mine=data.map(shape);renderAdmin();try{localStorage.setItem("souq-admin","1")}catch(e){}showVisits()}
+mine=data.map(shape);renderAdmin();try{localStorage.setItem("souq-admin","1")}catch(e){}showVisits();loadListings()}
 async function change(q){const {data,error}=await q.select("id");say(error||!data.length?"التعديل ما تمش. اتأكد إن حسابك متسجل كمدير.":"");await loadAdmin();await load()}
 function act(x,label,fn){const b=el("button",label);b.onclick=()=>{b.disabled=true;change(fn())};x.append(b)}
 function render(){
@@ -218,7 +229,7 @@ function renderAdmin(){
 const wait=mine.filter(a=>!a.ok).length;
 $("stats").replaceChildren(...[[wait,"مستني المراجعة"],[mine.length-wait,"منشور"],[mine.filter(a=>a.ok).reduce((t,a)=>t+a.fee,0),"جنيه رسوم"]].map(([n,l])=>{const d=el("div");d.append(el("b",String(n)),el("span",l));return d}));
 $("adm").replaceChildren(...[...mine].sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)).map(a=>{const x=el("article",null,"ad"),b=info(a);
-b.append(el("span",a.d),el("span","البائع: "+a.m,"note"),el("span",a.fee?"حوّل من: "+a.from:"أول إعلان مجاني","note"),el("span","المطلوب: "+a.fee+" جنيه","note"),el("span",a.ok?"منشور":"مستني المراجعة","note"));
+b.append(el("span",a.d),el("span","البائع: "+a.m,"note"),el("span",a.fee?"حوّل من: "+a.from:"إعلان مجاني","note"),el("span","المطلوب: "+a.fee+" جنيه","note"),el("span",a.ok?"منشور":"مستني المراجعة","note"));
 if(!a.ok)act(b,a.fee?"وصلت الفلوس، انشر":"انشر (مجاني)",()=>db.from("ads").update({status:"published",published_at:new Date().toISOString()}).eq("id",a.id));
 if(a.ok&&!a.sold){const left=Math.ceil((new Date(a.at).getTime()+30*864e5-Date.now())/864e5);
 b.append(el("span",left>0?"باقي "+left+" يوم":"انتهت مدته ومش ظاهر للناس","note"));
@@ -226,7 +237,7 @@ act(b,"جدّد شهر مجاناً",()=>db.from("ads").update({published_at:new
 if(a.ok&&!a.sold)act(b,"علّم إنه اتباع",()=>db.from("ads").update({status:"sold"}).eq("id",a.id));
 const del=el("button","حذف");del.onclick=()=>{if(del.dataset.sure){del.disabled=true;change(db.from("ads").delete().eq("id",a.id))}else{del.dataset.sure=1;del.textContent="اضغط تاني للحذف"}};b.append(del);
 x.append(picture(a),b);return x}))}
-function view(v){["home","detail","add","pay","sent","admin","terms","account","cards"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin();if(v==="account")loadAccount()}
+function view(v){["home","detail","add","pay","sent","admin","terms","account","cards","dir"].forEach(s=>$(s).hidden=s!==v);document.querySelectorAll("footer button").forEach(b=>b.className=b.dataset.v===v?"on":"");window.scrollTo(0,0);if(v==="admin")loadAdmin();if(v==="account")loadAccount()}
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
 $("c").append(...cats.map(c=>el("option",c)));
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText("01062263253");$("copy").textContent="اتنسخ"}catch(e){$("copy").textContent="علّم على الرقم وانسخه"}};
@@ -253,6 +264,10 @@ async function loadAccount(){if(!db)return;const {data:{session}}=await db.auth.
 const u=session.user,phone=u.email.split("@")[0];$("who").textContent=phone;
 const shop=await isMerchant(u.id);$("mbox").replaceChildren(shop?el("b","حساب تاجر ✓ — الإعلان بـ5 جنيه بعد الأول المجاني"):el("span","عندك محل؟ "));
 if(!shop){const l=el("a","اطلب حساب تاجر (أول إعلان مجاناً وبعده 5 جنيه)","btn");l.href=ask("عايز حساب تاجر",phone);l.target="_blank";l.rel="noopener";$("mbox").append(l)}
+const sub=await db.from("merchants").select("sub_until").eq("user_id",u.id);
+if(!sub.error){const d=sub.data[0]&&sub.data[0].sub_until;
+if(d&&new Date(d)>new Date())$("mbox").append(el("p","اشتراكك الشهري شغال لحد "+new Date(d).toLocaleDateString("ar-EG")+"، وإعلاناتك بلا حد."));
+else{const l=el("a","اشترك بـ50 جنيه في الشهر (إعلانات بلا حد)","btn");l.href=ask("عايز اشتراك تاجر شهري",phone);l.target="_blank";l.rel="noopener";$("mbox").append(el("br"),l)}}
 const ver=await db.from("verified").select("phone").eq("user_id",u.id);$("vbox").hidden=!!ver.error;
 if(!ver.error){if(ver.data.length)$("vbox").replaceChildren(el("b","رقمك مؤكد ✓"));else{
 const l=el("a","1. اطلب كود التأكيد على واتساب","btn main");l.href=ask("عايز كود تأكيد رقمي",phone);l.target="_blank";l.rel="noopener";
@@ -282,15 +297,33 @@ async function isMerchant(id){const {data,error}=await db.from("merchants").sele
 async function showFee(phone){$("fee").textContent="...";
 let {data:fee,error}=await db.rpc("my_fee",{p:phone});
 if(error||typeof fee!=="number"){const {data:{session}}=await db.auth.getSession();fee=session&&await isMerchant(session.user.id)?5:10}
-const free=fee===0;$("fee").textContent=free?"أول إعلان مجاناً 🎁":fee+" جنيه";
+const free=fee===0;$("fee").textContent=free?"الإعلان ده مجاناً 🎁":fee+" جنيه";
 $("paybox").hidden=free;$("from").required=!free;$("from").closest("label").hidden=free}
 function promo(session){document.querySelectorAll(".promo").forEach(x=>x.hidden=!!session)}
 if(db)db.auth.onAuthStateChange((_,session)=>promo(session));else promo(null);
-$("mf").onsubmit=async e=>{e.preventDefault();const on=!e.submitter||e.submitter.value==="on",{data}=await db.rpc("set_merchant",{p:$("mp").value,active:on});$("mr").textContent=data===true?(on?"بقى حساب تاجر.":"اتلغى حساب التاجر."):"ما تمش. اتأكد إن الرقم عامل حساب."};
+$("mf").onsubmit=async e=>{e.preventDefault();if(e.submitter&&e.submitter.value==="sub"){const r=await db.rpc("subscribe_merchant",{p:$("mp").value});$("mr").textContent=r.data?"الاشتراك شغال لحد "+new Date(r.data).toLocaleDateString("ar-EG"):"ما تمش. اتأكد إن الرقم عامل حساب.";return}
+const on=!e.submitter||e.submitter.value==="on",{data}=await db.rpc("set_merchant",{p:$("mp").value,active:on});$("mr").textContent=data===true?(on?"بقى حساب تاجر.":"اتلغى حساب التاجر."):"ما تمش. اتأكد إن الرقم عامل حساب."};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 let ip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("install").hidden=false});
 $("install").onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$("install").hidden=true};
-view("home");load();countVisit();
+const LC="id,kind,name,info,phone,image,until";
+function lcard(x){const a=el("article",null,"ad"),b=el("div",null,"body");if(x.image){const i=el("img",null,"pic");i.src=x.image;i.alt=x.name;i.style.cssText=x.kind==="banner"?"width:100%;height:auto;max-height:220px":"";a.append(i)}
+b.append(el("h3",x.name),el("span",x.info,"note"));const c=el("a","اتصل","btn");c.href="tel:"+x.phone;const w=el("a","واتساب","btn main");w.href="https://wa.me/2"+x.phone;w.target="_blank";w.rel="noopener";
+const r=el("div",null,"row");r.style.margin="0";r.append(c,w);b.append(el("bdi",x.phone),r);a.append(b);if(x.kind==="worker"&&x.image){a.style.cssText="display:flex;gap:10px;align-items:center"}return a}
+async function showListings(){if(!pub)return;const {data,error}=await pub.from("listings").select(LC).gt("until",new Date().toISOString()).order("id",{ascending:false});if(error||!data)return;
+$("banners").replaceChildren(...data.filter(x=>x.kind==="banner").map(x=>{const a=lcard(x);a.style.marginBottom="10px";return a}));
+const w=data.filter(x=>x.kind==="worker");$("workers").replaceChildren(...w.map(lcard));if(!w.length)$("workers").append(el("p","لسه مفيش حد في الدليل. كن أول واحد."))}
+async function loadListings(){const {data,error}=await db.from("listings").select(LC).order("id",{ascending:false});if(error||!data){$("ladm").replaceChildren();return}
+$("ladm").replaceChildren(...data.map(x=>{const a=lcard(x),left=Math.ceil((new Date(x.until)-Date.now())/864e5),box=el("div",null,"row");
+box.append(el("span",(x.kind==="banner"?"بانر":"صنايعي")+" — "+(left>0?"باقي "+left+" يوم":"انتهى"),"note"));
+const n=el("button","جدّد 30 يوم");n.onclick=async()=>{n.disabled=true;const from=Math.max(Date.now(),new Date(x.until).getTime());await db.from("listings").update({until:new Date(from+30*864e5).toISOString()}).eq("id",x.id);loadListings();showListings()};
+const d=el("button","حذف");d.onclick=async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent="اضغط تاني للحذف";return}await db.from("listings").delete().eq("id",x.id);loadListings();showListings()};
+box.append(n,d);const w=el("div");w.append(a,box);return w}))}
+function shrink(f){return new Promise(ok=>{if(!f)return ok(null);const i=new Image();i.onload=()=>{const k=Math.min(1,700/i.width),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL("image/jpeg",.6))};i.onerror=()=>ok(null);i.src=URL.createObjectURL(f)})}
+$("lf").onsubmit=async e=>{e.preventDefault();const image=await shrink($("lm").files[0]);
+const {error}=await db.from("listings").insert({kind:$("lk").value,name:$("ln").value.trim(),info:$("li").value.trim(),phone:$("lp").value,image});
+$("lr").textContent=error?"ما اتضافش. اتأكد إنك شغّلت services.sql.":"اتضاف.";if(!error){$("lf").reset();loadListings();showListings()}};
+view("home");load();showListings();countVisit();
 </script>
 </body>
 </html>
