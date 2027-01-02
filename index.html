@@ -104,7 +104,7 @@ footer [data-v=add]{flex:1.5;background:var(--red);border-color:var(--red);color
 <section id="pay" hidden>
 <h2>رسوم الإعلان</h2>
 <form id="pf">
-<div class="box"><span class="price">20 جنيه</span><p>الرقم ده بيستقبل <b>فودافون كاش</b> و<b>إنستاباي</b>. في فودافون كاش حوّل على الرقم، وفي إنستاباي اختار التحويل برقم الموبايل.<br>رقم الاستلام: <b dir="ltr" style="user-select:all;font-size:1.2rem">01062263253</b> <button type="button" id="copy">انسخ الرقم</button></p><p class="note" style="margin:0">الإعلان بينزل بعد ما الإدارة تتأكد من وصول الفلوس، ويفضل 30 يوم.</p></div>
+<div class="box"><span class="price">20 جنيه</span><p>الرقم ده بيستقبل <b>فودافون كاش</b> و<b>إنستاباي</b>. في فودافون كاش حوّل على الرقم، وفي إنستاباي اختار التحويل برقم الموبايل.<br>رقم الاستلام: <b dir="ltr" style="user-select:all;font-size:1.2rem">01062263253</b> <button type="button" id="copy">انسخ الرقم</button><br>رقم استلام تاني: <b dir="ltr" style="user-select:all;font-size:1.2rem">01153733365</b> <button type="button" id="copy2">انسخ الرقم</button></p><p class="note" style="margin:0">الإعلان بينزل بعد ما الإدارة تتأكد من وصول الفلوس، ويفضل 30 يوم.</p></div>
 <label>الرقم اللي حوّلت منه<input id="from" inputmode="numeric" pattern="01[0125][0-9]{8}" placeholder="01xxxxxxxxx" required></label>
 <button class="main">ابعت الإعلان للمراجعة</button>
 </form>
@@ -193,6 +193,7 @@ function view(v){["home","detail","add","pay","sent","admin","terms"].forEach(s=
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
 $("c").append(...cats.map(c=>el("option",c)));
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText("01062263253");$("copy").textContent="اتنسخ"}catch(e){$("copy").textContent="علّم على الرقم وانسخه"}};
+$("copy2").onclick=async()=>{try{await navigator.clipboard.writeText("01153733365");$("copy2").textContent="اتنسخ"}catch(e){$("copy2").textContent="علّم على الرقم وانسخه"}};
 $("q").oninput=()=>{render();view("home")};
 $("sort").onchange=render;
 $("img").onchange=e=>{pic="";const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const k=Math.min(1,600/i.width),cv=document.createElement("canvas");cv.width=i.width*k;cv.height=i.height*k;cv.getContext("2d").drawImage(i,0,0,cv.width,cv.height);pic=cv.toDataURL("image/jpeg",.6);URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
